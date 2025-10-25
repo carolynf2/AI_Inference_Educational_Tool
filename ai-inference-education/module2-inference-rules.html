@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: Inference Rules</title>
+    <link rel="stylesheet" href="shared-styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Module 2: Inference Rules</h1>
+            <p class="subtitle">Learn how to apply inference rules to derive new logical conclusions</p>
+            <span class="badge badge-module2">Inference</span>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="module1-propositional-logic.html">Module 1: Foundations</a></li>
+                <li><a href="module3-resolution.html">Module 3: Resolution</a></li>
+                <li><a href="module4-puzzles.html">Module 4: Puzzles</a></li>
+            </ul>
+        </nav>
+
+        <div class="card">
+            <h2>What are Inference Rules?</h2>
+            <div class="explanation-box">
+                <p>Inference rules allow us to derive new conclusions from existing knowledge. They are the building blocks of logical reasoning!</p>
+                <p>Each rule follows the pattern: <strong>If we know certain premises are true, we can conclude something new.</strong></p>
+            </div>
+        </div>
+
+        <!-- Rule 1: Modus Ponens -->
+        <div class="card">
+            <h2>1. Modus Ponens (Implication Elimination)</h2>
+            <div class="explanation-box">
+                <p><strong>Rule:</strong> From (P → Q) and P, we can conclude Q</p>
+                <p><strong>Example:</strong> "If it is raining, Harry must be inside" + "It is raining" = "Harry is inside"</p>
+            </div>
+
+            <div class="interactive-area">
+                <h3>Interactive Example</h3>
+                <div class="formula-display">
+                    <div class="clause clause-a">P → Q</div>
+                    <div class="clause clause-b">P</div>
+                    <div style="font-size: 2em; margin: 10px 0;">⇓</div>
+                    <div class="clause clause-result">Q</div>
+                </div>
+
+                <h4>Try It Yourself:</h4>
+                <label>Premise 1 (Implication):</label>
+                <input type="text" id="modus-premise1" value="R → H" placeholder="e.g., R → H">
+
+                <label>Premise 2:</label>
+                <input type="text" id="modus-premise2" value="R" placeholder="e.g., R">
+
+                <div class="controls">
+                    <button class="btn-primary" onclick="applyModusPonens()">Apply Modus Ponens</button>
+                </div>
+
+                <div id="modus-output"></div>
+            </div>
+        </div>
+
+        <!-- Rule 2: And Elimination -->
+        <div class="card">
+            <h2>2. And Elimination</h2>
+            <div class="explanation-box">
+                <p><strong>Rule:</strong> From (P ∧ Q), we can conclude P and we can conclude Q</p>
+                <p><strong>Example:</strong> "Harry is friends with Ron and Hermione" → "Harry is friends with Hermione"</p>
+            </div>
+
+            <div class="interactive-area">
+                <h3>Interactive Example</h3>
+                <div class="formula-display">
+                    <div class="clause clause-a">P ∧ Q</div>
+                    <div style="font-size: 2em; margin: 10px 0;">⇓</div>
+                    <div class="clause clause-result">P</div>
+                    <span style="margin: 0 20px; font-size: 1.5em;">and</span>
+                    <div class="clause clause-result">Q</div>
+                </div>
+
+                <h4>Try It Yourself:</h4>
+                <label>Conjunction:</label>
+                <input type="text" id="and-premise" value="FriendRon ∧ FriendHermione" placeholder="e.g., P ∧ Q">
+
+                <div class="controls">
+                    <button class="btn-primary" onclick="applyAndElimination()">Apply And Elimination</button>
+                </div>
+
+                <div id="and-output"></div>
+            </div>
+        </div>
+
+        <!-- Rule 3: Double Negation -->
+        <div class="card">
+            <h2>3. Double Negation Elimination</h2>
+            <div class="explanation-box">
+                <p><strong>Rule:</strong> From ¬¬P, we can conclude P</p>
+                <p><strong>Example:</strong> "It is not true that Harry did not pass the test" → "Harry passed the test"</p>
+            </div>
+
+            <div class="interactive-area">
+                <h3>Interactive Example</h3>
+                <div class="formula-display">
+                    <div class="clause clause-a">¬¬P</div>
+                    <div style="font-size: 2em; margin: 10px 0;">⇓</div>
+                    <div class="clause clause-result">P</div>
+                </div>
+
+                <h4>Try It Yourself:</h4>
+                <label>Double Negation:</label>
+                <input type="text" id="double-neg-premise" value="¬¬PassedTest" placeholder="e.g., ¬¬P">
+
+                <div class="controls">
+                    <button class="btn-primary" onclick="applyDoubleNegation()">Apply Double Negation</button>
+                </div>
+
+                <div id="double-neg-output"></div>
+            </div>
+        </div>
+
+        <!-- Rule 4: Implication Elimination (to Disjunction) -->
+        <div class="card">
+            <h2>4. Implication Elimination (Convert to Disjunction)</h2>
+            <div class="explanation-box">
+                <p><strong>Rule:</strong> (P → Q) is equivalent to (¬P ∨ Q)</p>
+                <p><strong>Reasoning:</strong> "P implies Q" means "either P is false OR Q is true"</p>
+            </div>
+
+            <div class="interactive-area">
+                <h3>Interactive Example</h3>
+                <div class="formula-display">
+                    <div class="clause clause-a">P → Q</div>
+                    <div style="font-size: 2em; margin: 10px 0;">≡</div>
+                    <div class="clause clause-result">¬P ∨ Q</div>
+                </div>
+
+                <h4>Try It Yourself:</h4>
+                <label>Implication:</label>
+                <input type="text" id="impl-elim-premise" value="R → H" placeholder="e.g., P → Q">
+
+                <div class="controls">
+                    <button class="btn-primary" onclick="eliminateImplication()">Eliminate Implication</button>
+                </div>
+
+                <div id="impl-elim-output"></div>
+            </div>
+        </div>
+
+        <!-- Rule 5: Biconditional Elimination -->
+        <div class="card">
+            <h2>5. Biconditional Elimination</h2>
+            <div class="explanation-box">
+                <p><strong>Rule:</strong> (P ↔ Q) is equivalent to (P → Q) ∧ (Q → P)</p>
+                <p><strong>Reasoning:</strong> "P if and only if Q" means both directions of implication</p>
+            </div>
+
+            <div class="interactive-area">
+                <h3>Interactive Example</h3>
+                <div class="formula-display">
+                    <div class="clause clause-a">P ↔ Q</div>
+                    <div style="font-size: 2em; margin: 10px 0;">≡</div>
+                    <div class="clause clause-result">(P → Q) ∧ (Q → P)</div>
+                </div>
+
+                <h4>Try It Yourself:</h4>
+                <label>Biconditional:</label>
+                <input type="text" id="bicond-premise" value="P ↔ Q" placeholder="e.g., P ↔ Q">
+
+                <div class="controls">
+                    <button class="btn-primary" onclick="eliminateBiconditional()">Eliminate Biconditional</button>
+                </div>
+
+                <div id="bicond-output"></div>
+            </div>
+        </div>
+
+        <!-- Rule 6: Disjunctive Syllogism -->
+        <div class="card">
+            <h2>6. Disjunctive Syllogism</h2>
+            <div class="explanation-box">
+                <p><strong>Rule:</strong> From (P ∨ Q) and ¬P, we can conclude Q</p>
+                <p><strong>Example:</strong> "Ron is in the Great Hall OR Hermione is in the library" + "Ron is NOT in the Great Hall" = "Hermione is in the library"</p>
+            </div>
+
+            <div class="interactive-area">
+                <h3>Interactive Example</h3>
+                <div class="formula-display">
+                    <div class="clause clause-a">P ∨ Q</div>
+                    <div class="clause clause-b">¬P</div>
+                    <div style="font-size: 2em; margin: 10px 0;">⇓</div>
+                    <div class="clause clause-result">Q</div>
+                </div>
+
+                <h4>Try It Yourself:</h4>
+                <label>Premise 1 (Disjunction):</label>
+                <input type="text" id="disj-syll-premise1" value="RonGreatHall ∨ HermioneLibrary" placeholder="e.g., P ∨ Q">
+
+                <label>Premise 2 (Negation):</label>
+                <input type="text" id="disj-syll-premise2" value="¬RonGreatHall" placeholder="e.g., ¬P">
+
+                <div class="controls">
+                    <button class="btn-primary" onclick="applyDisjunctiveSyllogism()">Apply Disjunctive Syllogism</button>
+                </div>
+
+                <div id="disj-syll-output"></div>
+            </div>
+        </div>
+
+        <!-- Rule 7: De Morgan's Laws (Review) -->
+        <div class="card">
+            <h2>7. De Morgan's Laws</h2>
+            <div class="explanation-box">
+                <p><strong>Law 1:</strong> ¬(P ∧ Q) ≡ ¬P ∨ ¬Q</p>
+                <p><strong>Law 2:</strong> ¬(P ∨ Q) ≡ ¬P ∧ ¬Q</p>
+                <p><strong>Example:</strong> "Not both Harry and Ron passed" = "Harry failed OR Ron failed"</p>
+            </div>
+
+            <div class="interactive-area">
+                <h3>Interactive Example</h3>
+                <div class="formula-display">
+                    <div class="clause clause-a">¬(P ∧ Q)</div>
+                    <div style="font-size: 2em; margin: 10px 0;">≡</div>
+                    <div class="clause clause-result">¬P ∨ ¬Q</div>
+                </div>
+
+                <h4>Try It Yourself:</h4>
+                <label>Negated Formula:</label>
+                <input type="text" id="demorgan-premise" value="¬(HarryPassed ∧ RonPassed)" placeholder="e.g., ¬(P ∧ Q)">
+
+                <div class="controls">
+                    <button class="btn-primary" onclick="applyDeMorgan()">Apply De Morgan's Law</button>
+                </div>
+
+                <div id="demorgan-output"></div>
+            </div>
+        </div>
+
+        <!-- Rule 8: Distribution -->
+        <div class="card">
+            <h2>8. Distributive Property</h2>
+            <div class="explanation-box">
+                <p><strong>Rule:</strong> P ∨ (Q ∧ R) ≡ (P ∨ Q) ∧ (P ∨ R)</p>
+                <p><strong>Reasoning:</strong> OR distributes over AND (similar to multiplication over addition)</p>
+            </div>
+
+            <div class="interactive-area">
+                <h3>Interactive Example</h3>
+                <div class="formula-display">
+                    <div class="clause clause-a">P ∨ (Q ∧ R)</div>
+                    <div style="font-size: 2em; margin: 10px 0;">≡</div>
+                    <div class="clause clause-result">(P ∨ Q) ∧ (P ∨ R)</div>
+                </div>
+
+                <h4>Try It Yourself:</h4>
+                <label>Formula:</label>
+                <input type="text" id="dist-premise" value="P ∨ (Q ∧ R)" placeholder="e.g., P ∨ (Q ∧ R)">
+
+                <div class="controls">
+                    <button class="btn-primary" onclick="applyDistributive()">Apply Distributive Property</button>
+                </div>
+
+                <div id="dist-output"></div>
+            </div>
+        </div>
+
+        <!-- Inference Playground -->
+        <div class="card">
+            <h2>Inference Playground</h2>
+            <p>Practice applying multiple inference rules to derive a conclusion!</p>
+
+            <div class="interactive-area">
+                <h3>Challenge Problem</h3>
+                <div class="explanation-box">
+                    <p><strong>Given:</strong></p>
+                    <ul>
+                        <li>If Harry studies, he will pass (H → P)</li>
+                        <li>If Harry passes, he will be happy (P → Happy)</li>
+                        <li>Harry studies (H)</li>
+                    </ul>
+                    <p><strong>Question:</strong> Can we conclude that Harry will be happy?</p>
+                </div>
+
+                <div class="controls">
+                    <button class="btn-primary" onclick="solveChallenge()">Show Solution</button>
+                    <button class="btn-secondary" onclick="resetChallenge()">Reset</button>
+                </div>
+
+                <div id="challenge-output"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Ready to learn Resolution?</h3>
+            <p>Now that you've mastered inference rules, let's learn about Resolution - a powerful automated reasoning technique!</p>
+            <a href="module3-resolution.html"><button class="btn-success">Go to Module 3: Resolution</button></a>
+        </div>
+    </div>
+
+    <script src="logic-engine.js"></script>
+    <script>
+        const engine = new LogicEngine();
+
+        function applyModusPonens() {
+            const premise1 = document.getElementById('modus-premise1').value.trim();
+            const premise2 = document.getElementById('modus-premise2').value.trim();
+            const output = document.getElementById('modus-output');
+
+            try {
+                const result = engine.applyModusPonens(premise1, premise2);
+
+                if (result.success) {
+                    let html = '<div class="success-box animate-slide-in">';
+                    html += '<div class="step-container">';
+                    html += `<div class="step"><span class="step-number">1</span><div class="step-content">Premise 1: ${premise1}</div></div>`;
+                    html += `<div class="step"><span class="step-number">2</span><div class="step-content">Premise 2: ${premise2}</div></div>`;
+                    html += `<div class="step active"><span class="step-number">3</span><div class="step-content">Conclusion: ${result.conclusion}</div></div>`;
+                    html += '</div>';
+                    html += `<p><strong>Result:</strong> Using Modus Ponens, we conclude: <span class="clause clause-result">${result.conclusion}</span></p>`;
+                    html += '</div>';
+                    output.innerHTML = html;
+                } else {
+                    output.innerHTML = `<div class="error-box">${result.message}</div>`;
+                }
+            } catch (error) {
+                output.innerHTML = `<div class="error-box">Error: ${error.message}</div>`;
+            }
+        }
+
+        function applyAndElimination() {
+            const premise = document.getElementById('and-premise').value.trim();
+            const output = document.getElementById('and-output');
+
+            try {
+                const result = engine.applyAndElimination(premise);
+
+                if (result.success) {
+                    let html = '<div class="success-box animate-slide-in">';
+                    html += '<div class="step-container">';
+                    html += `<div class="step"><span class="step-number">1</span><div class="step-content">Premise: ${premise}</div></div>`;
+                    html += `<div class="step active"><span class="step-number">2</span><div class="step-content">Conclusion 1: ${result.conclusions[0]}</div></div>`;
+                    html += `<div class="step active"><span class="step-number">3</span><div class="step-content">Conclusion 2: ${result.conclusions[1]}</div></div>`;
+                    html += '</div>';
+                    html += '<p><strong>Result:</strong> We can derive both parts of the conjunction separately!</p>';
+                    html += '</div>';
+                    output.innerHTML = html;
+                } else {
+                    output.innerHTML = `<div class="error-box">${result.message}</div>`;
+                }
+            } catch (error) {
+                output.innerHTML = `<div class="error-box">Error: ${error.message}</div>`;
+            }
+        }
+
+        function applyDoubleNegation() {
+            const premise = document.getElementById('double-neg-premise').value.trim();
+            const output = document.getElementById('double-neg-output');
+
+            try {
+                const ast = engine.parse(premise);
+
+                if (ast.type === 'NOT' && ast.operand.type === 'NOT') {
+                    const result = engine.toString(ast.operand.operand);
+                    let html = '<div class="success-box animate-slide-in">';
+                    html += '<div class="step-container">';
+                    html += `<div class="step"><span class="step-number">1</span><div class="step-content">Original: ${premise}</div></div>`;
+                    html += `<div class="step"><span class="step-number">2</span><div class="step-content">Remove first negation: ${engine.toString(ast.operand)}</div></div>`;
+                    html += `<div class="step active"><span class="step-number">3</span><div class="step-content">Remove second negation: ${result}</div></div>`;
+                    html += '</div>';
+                    html += `<p><strong>Result:</strong> <span class="clause clause-result">${result}</span></p>`;
+                    html += '</div>';
+                    output.innerHTML = html;
+                } else {
+                    output.innerHTML = '<div class="error-box">This formula does not have a double negation</div>';
+                }
+                engine.variables.clear();
+            } catch (error) {
+                output.innerHTML = `<div class="error-box">Error: ${error.message}</div>`;
+            }
+        }
+
+        function eliminateImplication() {
+            const premise = document.getElementById('impl-elim-premise').value.trim();
+            const output = document.getElementById('impl-elim-output');
+
+            try {
+                const ast = engine.parse(premise);
+
+                if (ast.type === 'IMPLIES') {
+                    const result = {
+                        type: 'OR',
+                        left: { type: 'NOT', operand: ast.left },
+                        right: ast.right
+                    };
+                    const resultStr = engine.toString(result);
+
+                    let html = '<div class="success-box animate-slide-in">';
+                    html += '<div class="step-container">';
+                    html += `<div class="step"><span class="step-number">1</span><div class="step-content">Original: ${premise}</div></div>`;
+                    html += `<div class="step"><span class="step-number">2</span><div class="step-content">Apply rule: (P → Q) ≡ (¬P ∨ Q)</div></div>`;
+                    html += `<div class="step active"><span class="step-number">3</span><div class="step-content">Result: ${resultStr}</div></div>`;
+                    html += '</div>';
+                    html += `<p><strong>Converted to:</strong> <span class="clause clause-result">${resultStr}</span></p>`;
+                    html += '</div>';
+                    output.innerHTML = html;
+                } else {
+                    output.innerHTML = '<div class="error-box">This formula is not an implication</div>';
+                }
+                engine.variables.clear();
+            } catch (error) {
+                output.innerHTML = `<div class="error-box">Error: ${error.message}</div>`;
+            }
+        }
+
+        function eliminateBiconditional() {
+            const premise = document.getElementById('bicond-premise').value.trim();
+            const output = document.getElementById('bicond-output');
+
+            try {
+                const ast = engine.parse(premise);
+
+                if (ast.type === 'BICONDITIONAL') {
+                    const result = {
+                        type: 'AND',
+                        left: { type: 'IMPLIES', left: ast.left, right: ast.right },
+                        right: { type: 'IMPLIES', left: ast.right, right: ast.left }
+                    };
+                    const resultStr = engine.toString(result);
+
+                    let html = '<div class="success-box animate-slide-in">';
+                    html += '<div class="step-container">';
+                    html += `<div class="step"><span class="step-number">1</span><div class="step-content">Original: ${premise}</div></div>`;
+                    html += `<div class="step"><span class="step-number">2</span><div class="step-content">Apply rule: (P ↔ Q) ≡ (P → Q) ∧ (Q → P)</div></div>`;
+                    html += `<div class="step active"><span class="step-number">3</span><div class="step-content">Result: ${resultStr}</div></div>`;
+                    html += '</div>';
+                    html += `<p><strong>Converted to:</strong> <span class="clause clause-result">${resultStr}</span></p>`;
+                    html += '</div>';
+                    output.innerHTML = html;
+                } else {
+                    output.innerHTML = '<div class="error-box">This formula is not a biconditional</div>';
+                }
+                engine.variables.clear();
+            } catch (error) {
+                output.innerHTML = `<div class="error-box">Error: ${error.message}</div>`;
+            }
+        }
+
+        function applyDisjunctiveSyllogism() {
+            const premise1 = document.getElementById('disj-syll-premise1').value.trim();
+            const premise2 = document.getElementById('disj-syll-premise2').value.trim();
+            const output = document.getElementById('disj-syll-output');
+
+            try {
+                const ast1 = engine.parse(premise1);
+                const ast2 = engine.parse(premise2);
+
+                if (ast1.type === 'OR' && ast2.type === 'NOT') {
+                    let result = null;
+
+                    // Check if ast2 negates ast1.left
+                    if (engine.astEquals(ast2.operand, ast1.left)) {
+                        result = engine.toString(ast1.right);
+                    }
+                    // Check if ast2 negates ast1.right
+                    else if (engine.astEquals(ast2.operand, ast1.right)) {
+                        result = engine.toString(ast1.left);
+                    }
+
+                    if (result) {
+                        let html = '<div class="success-box animate-slide-in">';
+                        html += '<div class="step-container">';
+                        html += `<div class="step"><span class="step-number">1</span><div class="step-content">Premise 1: ${premise1}</div></div>`;
+                        html += `<div class="step"><span class="step-number">2</span><div class="step-content">Premise 2: ${premise2}</div></div>`;
+                        html += `<div class="step"><span class="step-number">3</span><div class="step-content">Since one disjunct is false, the other must be true</div></div>`;
+                        html += `<div class="step active"><span class="step-number">4</span><div class="step-content">Conclusion: ${result}</div></div>`;
+                        html += '</div>';
+                        html += `<p><strong>Result:</strong> <span class="clause clause-result">${result}</span></p>`;
+                        html += '</div>';
+                        output.innerHTML = html;
+                    } else {
+                        output.innerHTML = '<div class="error-box">The negation does not match either disjunct</div>';
+                    }
+                } else {
+                    output.innerHTML = '<div class="error-box">Premise 1 must be a disjunction (∨) and Premise 2 must be a negation (¬)</div>';
+                }
+                engine.variables.clear();
+            } catch (error) {
+                output.innerHTML = `<div class="error-box">Error: ${error.message}</div>`;
+            }
+        }
+
+        function applyDeMorgan() {
+            const premise = document.getElementById('demorgan-premise').value.trim();
+            const output = document.getElementById('demorgan-output');
+
+            try {
+                const ast = engine.parse(premise);
+
+                if (ast.type === 'NOT') {
+                    const operand = ast.operand;
+
+                    if (operand.type === 'AND') {
+                        // ¬(P ∧ Q) → ¬P ∨ ¬Q
+                        const result = {
+                            type: 'OR',
+                            left: { type: 'NOT', operand: operand.left },
+                            right: { type: 'NOT', operand: operand.right }
+                        };
+                        const resultStr = engine.toString(result);
+
+                        let html = '<div class="success-box animate-slide-in">';
+                        html += '<div class="step-container">';
+                        html += `<div class="step"><span class="step-number">1</span><div class="step-content">Original: ${premise}</div></div>`;
+                        html += `<div class="step"><span class="step-number">2</span><div class="step-content">Apply De Morgan: ¬(P ∧ Q) ≡ ¬P ∨ ¬Q</div></div>`;
+                        html += `<div class="step active"><span class="step-number">3</span><div class="step-content">Result: ${resultStr}</div></div>`;
+                        html += '</div>';
+                        html += `<p><strong>Result:</strong> <span class="clause clause-result">${resultStr}</span></p>`;
+                        html += '</div>';
+                        output.innerHTML = html;
+                    } else if (operand.type === 'OR') {
+                        // ¬(P ∨ Q) → ¬P ∧ ¬Q
+                        const result = {
+                            type: 'AND',
+                            left: { type: 'NOT', operand: operand.left },
+                            right: { type: 'NOT', operand: operand.right }
+                        };
+                        const resultStr = engine.toString(result);
+
+                        let html = '<div class="success-box animate-slide-in">';
+                        html += '<div class="step-container">';
+                        html += `<div class="step"><span class="step-number">1</span><div class="step-content">Original: ${premise}</div></div>`;
+                        html += `<div class="step"><span class="step-number">2</span><div class="step-content">Apply De Morgan: ¬(P ∨ Q) ≡ ¬P ∧ ¬Q</div></div>`;
+                        html += `<div class="step active"><span class="step-number">3</span><div class="step-content">Result: ${resultStr}</div></div>`;
+                        html += '</div>';
+                        html += `<p><strong>Result:</strong> <span class="clause clause-result">${resultStr}</span></p>`;
+                        html += '</div>';
+                        output.innerHTML = html;
+                    } else {
+                        output.innerHTML = '<div class="error-box">De Morgan\'s Law applies to negations of AND or OR</div>';
+                    }
+                } else {
+                    output.innerHTML = '<div class="error-box">Formula must be a negation to apply De Morgan\'s Law</div>';
+                }
+                engine.variables.clear();
+            } catch (error) {
+                output.innerHTML = `<div class="error-box">Error: ${error.message}</div>`;
+            }
+        }
+
+        function applyDistributive() {
+            const premise = document.getElementById('dist-premise').value.trim();
+            const output = document.getElementById('dist-output');
+
+            try {
+                const ast = engine.parse(premise);
+                const transformed = engine.distributeOrOverAnd(ast);
+                const resultStr = engine.toString(transformed);
+
+                let html = '<div class="success-box animate-slide-in">';
+                html += '<div class="step-container">';
+                html += `<div class="step"><span class="step-number">1</span><div class="step-content">Original: ${premise}</div></div>`;
+                html += `<div class="step"><span class="step-number">2</span><div class="step-content">Apply Distributive: P ∨ (Q ∧ R) ≡ (P ∨ Q) ∧ (P ∨ R)</div></div>`;
+                html += `<div class="step active"><span class="step-number">3</span><div class="step-content">Result: ${resultStr}</div></div>`;
+                html += '</div>';
+                html += `<p><strong>Result:</strong> <span class="clause clause-result">${resultStr}</span></p>`;
+                html += '</div>';
+                output.innerHTML = html;
+                engine.variables.clear();
+            } catch (error) {
+                output.innerHTML = `<div class="error-box">Error: ${error.message}</div>`;
+            }
+        }
+
+        function solveChallenge() {
+            const output = document.getElementById('challenge-output');
+
+            let html = '<div class="success-box animate-slide-in">';
+            html += '<h4>Step-by-Step Solution</h4>';
+            html += '<div class="step-container">';
+            html += '<div class="step"><span class="step-number">1</span><div class="step-content"><strong>Given:</strong> H → P (If Harry studies, he will pass)</div></div>';
+            html += '<div class="step"><span class="step-number">2</span><div class="step-content"><strong>Given:</strong> P → Happy (If Harry passes, he will be happy)</div></div>';
+            html += '<div class="step"><span class="step-number">3</span><div class="step-content"><strong>Given:</strong> H (Harry studies)</div></div>';
+            html += '<div class="step"><span class="step-number">4</span><div class="step-content"><strong>Apply Modus Ponens:</strong> From (H → P) and H, conclude P</div></div>';
+            html += '<div class="step"><span class="step-number">5</span><div class="step-content"><strong>Apply Modus Ponens again:</strong> From (P → Happy) and P, conclude Happy</div></div>';
+            html += '<div class="step active"><span class="step-number">6</span><div class="step-content"><strong>Final Conclusion:</strong> Happy ✓</div></div>';
+            html += '</div>';
+            html += '<div class="explanation-box">';
+            html += '<p>This demonstrates <strong>chaining</strong> inference rules together!</p>';
+            html += '<p>We used Modus Ponens twice to derive our final conclusion.</p>';
+            html += '</div>';
+            html += '</div>';
+
+            output.innerHTML = html;
+        }
+
+        function resetChallenge() {
+            document.getElementById('challenge-output').innerHTML = '';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4: Logic Puzzles</title>
+    <link rel="stylesheet" href="shared-styles.css">
+    <link rel="stylesheet" href="dragdrop-styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Module 4: Logic Puzzles</h1>
+            <p class="subtitle">Apply inference rules and resolution to solve challenging logic puzzles!</p>
+            <span class="badge badge-module4">Practice</span>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="module1-propositional-logic.html">Module 1: Foundations</a></li>
+                <li><a href="module2-inference-rules.html">Module 2: Inference Rules</a></li>
+                <li><a href="module3-resolution.html">Module 3: Resolution</a></li>
+            </ul>
+        </nav>
+
+        <div class="card">
+            <h2>Welcome to the Puzzle Solver!</h2>
+            <div class="explanation-box">
+                <p>Use what you've learned about inference rules and resolution to solve these logic puzzles!</p>
+                <p>For each puzzle, you'll need to:</p>
+                <ol>
+                    <li>Encode the puzzle statements as propositional logic</li>
+                    <li>Use resolution to derive conclusions</li>
+                    <li>Answer the puzzle question</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Mode Toggle -->
+        <div class="card" style="background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(124, 58, 237, 0.1)); border: 2px solid var(--primary-color); text-align: center;">
+            <h2>Choose Your Solving Mode</h2>
+            <div class="controls" style="justify-content: center;">
+                <button id="text-mode-btn" class="btn-primary" style="font-size: 1.1em; padding: 15px 30px;">
+                    📝 Text-Based Mode
+                </button>
+                <button id="dragdrop-mode-btn" class="btn-secondary" style="font-size: 1.1em; padding: 15px 30px;">
+                    🎮 Drag-and-Drop Mode
+                </button>
+            </div>
+            <p style="margin-top: 15px; color: var(--text-secondary);">
+                <strong id="current-mode-text">Current:</strong> <span id="mode-desc-text">Text-Based Mode</span>
+            </p>
+        </div>
+
+        <!-- Text-Based Mode Container -->
+        <div id="text-mode-container" style="display: block;">
+
+        <!-- Puzzle 1: Wizards and Their Houses -->
+        <div class="card">
+            <h2>Puzzle 1: The Hogwarts Mystery</h2>
+            <div class="interactive-area">
+                <h3>Story:</h3>
+                <div class="explanation-box">
+                    <p>Three students - Harry, Ron, and Hermione - are being questioned about a missing book:</p>
+                    <ul>
+                        <li>If Harry took the book, then Ron knows where it is</li>
+                        <li>If Ron knows where it is, then Hermione saw him</li>
+                        <li>Hermione did not see Ron</li>
+                    </ul>
+                    <p><strong>Question:</strong> Did Harry take the book?</p>
+                </div>
+
+                <h3>Your Turn: Encode the Problem</h3>
+                <div class="hint-box">
+                    <p><strong>Variables:</strong></p>
+                    <ul>
+                        <li>H = Harry took the book</li>
+                        <li>R = Ron knows where it is</li>
+                        <li>S = Hermione saw Ron</li>
+                    </ul>
+                </div>
+
+                <label>Enter the knowledge base (one statement per line):</label>
+                <textarea id="puzzle1-kb" rows="4">H → R
+R → S
+¬S</textarea>
+
+                <label>What are we trying to prove?</label>
+                <input type="text" id="puzzle1-query" value="¬H" placeholder="e.g., ¬H">
+
+                <div class="controls">
+                    <button class="btn-primary" onclick="solvePuzzle1()">Solve Puzzle</button>
+                    <button class="btn-secondary" onclick="showPuzzle1Hint()">Show Hint</button>
+                </div>
+
+                <div id="puzzle1-output"></div>
+            </div>
+        </div>
+
+        <!-- Puzzle 2: Knights and Knaves -->
+        <div class="card">
+            <h2>Puzzle 2: Knights and Knaves</h2>
+            <div class="interactive-area">
+                <h3>Story:</h3>
+                <div class="explanation-box">
+                    <p>On an island, Knights always tell the truth and Knaves always lie.</p>
+                    <p>You meet two people, A and B:</p>
+                    <ul>
+                        <li>A says: "B is a Knight"</li>
+                        <li>B says: "We are both Knaves"</li>
+                    </ul>
+                    <p><strong>Question:</strong> What are A and B?</p>
+                </div>
+
+                <h3>Your Turn: Solve It</h3>
+                <div class="hint-box">
+                    <p><strong>Variables:</strong></p>
+                    <ul>
+                        <li>Ka = A is a Knight</li>
+                        <li>Kb = B is a Knight</li>
+                    </ul>
+                    <p><strong>Encoding Rules:</strong></p>
+                    <ul>
+                        <li>If A is a Knight, their statement is true: Ka → Kb</li>
+                        <li>If A is a Knave, their statement is false: ¬Ka → ¬Kb</li>
+                        <li>If B is a Knight, their statement is true: Kb → (¬Ka ∧ ¬Kb)</li>
+                        <li>If B is a Knave, their statement is false: ¬Kb → ¬(¬Ka ∧ ¬Kb)</li>
+                    </ul>
+                </div>
+
+                <label>Knowledge Base:</label>
+                <textarea id="puzzle2-kb" rows="6">Ka ↔ Kb
+Kb ↔ (¬Ka ∧ ¬Kb)</textarea>
+
+                <div class="controls">
+                    <button class="btn-primary" onclick="solvePuzzle2()">Analyze Possibilities</button>
+                    <button class="btn-secondary" onclick="showPuzzle2Hint()">Show Hint</button>
+                </div>
+
+                <div id="puzzle2-output"></div>
+            </div>
+        </div>
+
+        <!-- Puzzle 3: The Potions Master -->
+        <div class="card">
+            <h2>Puzzle 3: The Potions Master</h2>
+            <div class="interactive-area">
+                <h3>Story:</h3>
+                <div class="explanation-box">
+                    <p>Professor Snape has seven bottles. You need to find the one with the potion to move forward:</p>
+                    <ul>
+                        <li>If bottle 1 is safe, then either bottle 2 or bottle 3 is the potion</li>
+                        <li>If bottle 2 is the potion, then bottle 5 is poison</li>
+                        <li>Bottle 5 is not poison</li>
+                        <li>Bottle 1 is safe</li>
+                    </ul>
+                    <p><strong>Question:</strong> Which bottle is the potion?</p>
+                </div>
+
+                <label>Knowledge Base:</label>
+                <textarea id="puzzle3-kb" rows="5">B1Safe → (B2Potion ∨ B3Potion)
+B2Potion → B5Poison
+¬B5Poison
+B1Safe</textarea>
+
+                <label>Test which bottle:</label>
+                <select id="puzzle3-query">
+                    <option value="B2Potion">Bottle 2 is the potion</option>
+                    <option value="B3Potion" selected>Bottle 3 is the potion</option>
+                </select>
+
+                <div class="controls">
+                    <button class="btn-primary" onclick="solvePuzzle3()">Check Answer</button>
+                    <button class="btn-secondary" onclick="showPuzzle3Hint()">Show Hint</button>
+                </div>
+
+                <div id="puzzle3-output"></div>
+            </div>
+        </div>
+
+        <!-- Puzzle 4: The Study Group -->
+        <div class="card">
+            <h2>Puzzle 4: The Study Group</h2>
+            <div class="interactive-area">
+                <h3>Story:</h3>
+                <div class="explanation-box">
+                    <p>Five students are forming study groups:</p>
+                    <ul>
+                        <li>If Alice joins, then Bob will not join</li>
+                        <li>If Bob joins, then Carol must join</li>
+                        <li>Either Bob joins or Diana joins</li>
+                        <li>Diana will not join</li>
+                    </ul>
+                    <p><strong>Question:</strong> Will Carol join the study group?</p>
+                </div>
+
+                <label>Knowledge Base:</label>
+                <textarea id="puzzle4-kb" rows="5">A → ¬B
+B → C
+B ∨ D
+¬D</textarea>
+
+                <label>Query:</label>
+                <input type="text" id="puzzle4-query" value="C" placeholder="C">
+
+                <div class="controls">
+                    <button class="btn-primary" onclick="solvePuzzle4()">Solve</button>
+                    <button class="btn-secondary" onclick="showPuzzle4Solution()">Show Solution</button>
+                </div>
+
+                <div id="puzzle4-output"></div>
+            </div>
+        </div>
+
+        <!-- Puzzle 5: The Whodunit -->
+        <div class="card">
+            <h2>Puzzle 5: The Mystery of the Broken Wand</h2>
+            <div class="interactive-area">
+                <h3>Story:</h3>
+                <div class="explanation-box">
+                    <p>Someone broke Harry's wand. The suspects are Ron, Hermione, and Draco:</p>
+                    <ul>
+                        <li>If Ron did it, then Hermione knows about it</li>
+                        <li>If Hermione knows about it, then she would have told Harry</li>
+                        <li>If Draco did it, then he would be bragging</li>
+                        <li>Hermione did not tell Harry</li>
+                        <li>Either Ron or Draco did it</li>
+                        <li>Draco is not bragging</li>
+                    </ul>
+                    <p><strong>Question:</strong> Who broke the wand? Can we definitively determine the culprit?</p>
+                </div>
+
+                <label>Knowledge Base:</label>
+                <textarea id="puzzle5-kb" rows="7">R → H
+H → T
+D → B
+¬T
+R ∨ D
+¬B</textarea>
+
+                <div class="controls">
+                    <button class="btn-primary" onclick="solvePuzzle5()">Solve Mystery</button>
+                </div>
+
+                <div id="puzzle5-output"></div>
+            </div>
+        </div>
+
+        <!-- Custom Puzzle Builder -->
+        <div class="card">
+            <h2>Create Your Own Puzzle!</h2>
+            <div class="interactive-area">
+                <p>Design your own logic puzzle and test it!</p>
+
+                <label>Puzzle Name:</label>
+                <input type="text" id="custom-name" placeholder="e.g., The Library Mystery">
+
+                <label>Knowledge Base (one statement per line):</label>
+                <textarea id="custom-kb" rows="6" placeholder="e.g.,&#10;P → Q&#10;Q → R&#10;P"></textarea>
+
+                <label>Query to prove:</label>
+                <input type="text" id="custom-query" placeholder="e.g., R">
+
+                <div class="controls">
+                    <button class="btn-primary" onclick="solveCustomPuzzle()">Solve Custom Puzzle</button>
+                    <button class="btn-secondary" onclick="clearCustomPuzzle()">Clear</button>
+                </div>
+
+                <div id="custom-output"></div>
+            </div>
+        </div>
+
+        <!-- Progress Tracker -->
+        <div class="card">
+            <h2>Your Progress</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+            </div>
+            <p id="progress-text">Puzzles solved: 0 / 5</p>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h4>🏆 Achievements</h4>
+                    <div id="achievements">
+                        <p>Solve puzzles to unlock achievements!</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <h4>📊 Statistics</h4>
+                    <div id="stats">
+                        <p><strong>Total Attempts:</strong> <span id="total-attempts">0</span></p>
+                        <p><strong>Successful Proofs:</strong> <span id="successful-proofs">0</span></p>
+                        <p><strong>Average Steps:</strong> <span id="avg-steps">0</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🎓 Congratulations!</h3>
+            <p>You've completed all modules of the AI Inference Education course!</p>
+            <div class="explanation-box">
+                <p><strong>What you've learned:</strong></p>
+                <ul>
+                    <li>✓ Propositional logic and truth tables</li>
+                    <li>✓ Logical equivalences (De Morgan's Laws, Distributive Property)</li>
+                    <li>✓ Eight essential inference rules</li>
+                    <li>✓ CNF conversion techniques</li>
+                    <li>✓ Resolution algorithm and proof by contradiction</li>
+                    <li>✓ Practical application to logic puzzles</li>
+                </ul>
+            </div>
+            <a href="index.html"><button class="btn-primary">Return to Home</button></a>
+        </div>
+
+        </div>
+        <!-- End Text-Based Mode Container -->
+
+        <!-- Drag-and-Drop Mode Container -->
+        <div id="dragdrop-mode-container" style="display: none;">
+
+            <div class="card">
+                <h2>🎮 Interactive Drag-and-Drop Puzzle Solver</h2>
+                <p>Build resolution proofs visually by dragging and dropping clauses!</p>
+
+                <!-- Control Panel -->
+                <div class="card" style="background: var(--bg-tertiary);">
+                    <h3>⚙️ Settings</h3>
+                    <div class="card-grid">
+                        <div class="card">
+                            <label><strong>Interaction Mode:</strong></label>
+                            <select id="interaction-mode" class="btn-secondary" style="width: 100%; margin-top: 10px;">
+                                <option value="combiner">Clause Combiner</option>
+                                <option value="workspace" selected>Proof Workspace Builder</option>
+                                <option value="matcher">Literal Matcher Game</option>
+                            </select>
+                        </div>
+                        <div class="card">
+                            <label><strong>Visual Style:</strong></label>
+                            <select id="visual-style" class="btn-secondary" style="width: 100%; margin-top: 10px;">
+                                <option value="workspace" selected>Standard Workspace</option>
+                                <option value="tree">Flowchart/Tree Builder</option>
+                                <option value="canvas">Whiteboard Canvas</option>
+                            </select>
+                        </div>
+                        <div class="card">
+                            <label><strong>Guidance Level:</strong></label>
+                            <select id="guidance-level" class="btn-secondary" style="width: 100%; margin-top: 10px;">
+                                <option value="beginner" selected>Beginner (Full Hints)</option>
+                                <option value="intermediate">Intermediate (Partial)</option>
+                                <option value="expert">Expert (Minimal)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Puzzle Selector -->
+                <div class="card">
+                    <h3>📋 Select a Puzzle</h3>
+                    <div class="controls">
+                        <button class="btn-primary" onclick="loadDragDropPuzzle(1)">Puzzle 1: Hogwarts Mystery</button>
+                        <button class="btn-primary" onclick="loadDragDropPuzzle(2)">Puzzle 2: Knights & Knaves</button>
+                        <button class="btn-primary" onclick="loadDragDropPuzzle(3)">Puzzle 3: Potions Master</button>
+                        <button class="btn-primary" onclick="loadDragDropPuzzle(4)">Puzzle 4: Study Group</button>
+                        <button class="btn-primary" onclick="loadDragDropPuzzle(5)">Puzzle 5: Broken Wand</button>
+                    </div>
+                </div>
+
+                <!-- Puzzle Display Area -->
+                <div id="current-puzzle-display" class="card" style="display: none;">
+                    <h3 id="puzzle-title">Puzzle Title</h3>
+                    <div class="explanation-box" id="puzzle-description">
+                        Puzzle description will appear here.
+                    </div>
+                </div>
+
+                <!-- Drag-and-Drop Workspace -->
+                <div id="dragdrop-workspace" class="dragdrop-container" style="display: none;">
+
+                    <!-- Palette Area -->
+                    <div class="palette-area">
+                        <h3>📦 Clause Palette</h3>
+                        <div class="palette-section">
+                            <h4>Premises</h4>
+                            <div id="premise-clauses"></div>
+                        </div>
+                        <div class="palette-section">
+                            <h4>Derived Clauses</h4>
+                            <div id="derived-clauses"></div>
+                        </div>
+                    </div>
+
+                    <!-- Work Area -->
+                    <div class="work-area">
+                        <!-- Combine Area -->
+                        <div class="drop-zone combine-area" data-zone-type="combine" data-zone-name="Combine Area">
+                            <span class="drop-zone-label">Combine Area (Drop 2 clauses to resolve)</span>
+                        </div>
+
+                        <!-- Proof Steps -->
+                        <div class="proof-progress" id="proof-steps-display">
+                            <h4>Proof Steps</h4>
+                            <div id="proof-steps-list">
+                                <p style="color: var(--text-secondary); font-style: italic;">No steps yet. Start by dragging clauses to the combine area!</p>
+                            </div>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="controls">
+                            <button class="btn-primary" onclick="attemptResolution()">🔄 Resolve Clauses</button>
+                            <button class="btn-secondary" onclick="getHintDragDrop()">💡 Get Hint</button>
+                            <button class="btn-secondary" onclick="undoLastDragDropStep()">↩️ Undo</button>
+                            <button class="btn-danger" onclick="resetDragDropProof()">🔄 Reset</button>
+                        </div>
+
+                        <!-- Result Display -->
+                        <div id="dragdrop-result"></div>
+                    </div>
+                </div>
+
+                <!-- Tree View (Hidden by default) -->
+                <div id="tree-view-container" class="proof-tree" style="display: none;">
+                    <div class="tree-controls">
+                        <button title="Zoom In">🔍+</button>
+                        <button title="Zoom Out">🔍-</button>
+                        <button title="Reset View">⟲</button>
+                        <button title="Export">💾</button>
+                    </div>
+                    <svg id="tree-svg" width="100%" height="600"></svg>
+                </div>
+
+                <!-- Canvas View (Hidden by default) -->
+                <div id="canvas-view-container" class="canvas-workspace" style="display: none;">
+                    <div class="canvas-grid"></div>
+                    <div class="canvas-objects" id="canvas-objects"></div>
+                    <svg class="canvas-connection" id="canvas-connections"></svg>
+                    <div class="canvas-toolbar">
+                        <button title="Move">✋</button>
+                        <button title="Add Note">📝</button>
+                        <button title="Connect">🔗</button>
+                        <button title="Delete">🗑️</button>
+                        <button title="Clear All">⭯</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <!-- End Drag-and-Drop Mode Container -->
+
+    </div>
+
+    <!-- Accessibility: Screen reader announcements -->
+    <div id="aria-announcements" role="status" aria-live="polite" aria-atomic="true" class="visually-hidden"></div>
+
+    <script src="logic-engine.js"></script>
+    <script src="dragdrop-engine.js"></script>
+    <script src="proof-builder.js"></script>
+    <script>
+        const engine = new LogicEngine();
+        let puzzlesSolved = new Set();
+        let totalAttempts = 0;
+        let successfulProofs = 0;
+        let totalSteps = 0;
+        let proofsWithSteps = 0;
+
+        function updateProgress() {
+            const progress = (puzzlesSolved.size / 5) * 100;
+            document.getElementById('progress-fill').style.width = progress + '%';
+            document.getElementById('progress-text').textContent = `Puzzles solved: ${puzzlesSolved.size} / 5`;
+
+            // Update stats
+            document.getElementById('total-attempts').textContent = totalAttempts;
+            document.getElementById('successful-proofs').textContent = successfulProofs;
+            const avgSteps = proofsWithSteps > 0 ? (totalSteps / proofsWithSteps).toFixed(1) : 0;
+            document.getElementById('avg-steps').textContent = avgSteps;
+
+            // Check for achievements
+            updateAchievements();
+        }
+
+        function updateAchievements() {
+            const achievements = document.getElementById('achievements');
+            let html = '';
+
+            if (puzzlesSolved.size >= 1) {
+                html += '<p>🌟 First Puzzle Solved!</p>';
+            }
+            if (puzzlesSolved.size >= 3) {
+                html += '<p>⭐ Halfway There!</p>';
+            }
+            if (puzzlesSolved.size >= 5) {
+                html += '<p>🏆 Puzzle Master!</p>';
+            }
+            if (successfulProofs >= 10) {
+                html += '<p>🔬 Logic Researcher!</p>';
+            }
+
+            achievements.innerHTML = html || '<p>Solve puzzles to unlock achievements!</p>';
+        }
+
+        function recordAttempt(success, steps) {
+            totalAttempts++;
+            if (success) {
+                successfulProofs++;
+                if (steps) {
+                    totalSteps += steps;
+                    proofsWithSteps++;
+                }
+            }
+            updateProgress();
+        }
+
+        function solvePuzzle1() {
+            const kb = document.getElementById('puzzle1-kb').value.trim().split('\n');
+            const query = document.getElementById('puzzle1-query').value.trim();
+            const output = document.getElementById('puzzle1-output');
+
+            try {
+                const result = engine.entails(kb, query);
+                recordAttempt(result.entails, result.steps?.length);
+
+                let html = '<div class="' + (result.entails ? 'success-box' : 'error-box') + ' animate-slide-in">';
+                html += '<h4>Solution:</h4>';
+
+                if (result.entails) {
+                    puzzlesSolved.add(1);
+                    html += '<p><strong>✓ Yes, we can prove that Harry did NOT take the book!</strong></p>';
+                    html += '<div class="explanation-box">';
+                    html += '<p><strong>Reasoning:</strong></p>';
+                    html += '<p>Using Modus Tollens (contrapositive reasoning):</p>';
+                    html += '<ol>';
+                    html += '<li>We know ¬S (Hermione did not see Ron)</li>';
+                    html += '<li>From R → S and ¬S, we conclude ¬R</li>';
+                    html += '<li>From H → R and ¬R, we conclude ¬H</li>';
+                    html += '<li>Therefore, Harry did not take the book!</li>';
+                    html += '</ol>';
+                    html += '</div>';
+                } else {
+                    html += '<p>Could not prove the query. Try a different approach!</p>';
+                }
+
+                if (result.steps && result.steps.length > 0) {
+                    html += '<h4>Resolution Steps:</h4>';
+                    html += '<div class="step-container">';
+                    result.steps.forEach((step, i) => {
+                        html += `<div class="step"><span class="step-number">${i+1}</span><div class="step-content">`;
+                        html += `${engine.formatClause(step.clause1)} + ${engine.formatClause(step.clause2)} → ${engine.formatClause(step.resolvent)}`;
+                        html += '</div></div>';
+                    });
+                    html += '</div>';
+                }
+
+                html += '</div>';
+                output.innerHTML = html;
+                updateProgress();
+                engine.variables.clear();
+            } catch (error) {
+                output.innerHTML = `<div class="error-box">Error: ${error.message}</div>`;
+            }
+        }
+
+        function showPuzzle1Hint() {
+            const output = document.getElementById('puzzle1-output');
+            output.innerHTML = `<div class="hint-box">
+                <h4>Hint:</h4>
+                <p>Try working backwards from what you know is false (¬S).</p>
+                <p>Use Modus Tollens: If (P → Q) and ¬Q, then ¬P</p>
+            </div>`;
+        }
+
+        function solvePuzzle2() {
+            const output = document.getElementById('puzzle2-output');
+
+            let html = '<div class="success-box animate-slide-in">';
+            html += '<h4>Solution by Truth Table Analysis:</h4>';
+
+            html += '<table class="truth-table">';
+            html += '<thead><tr><th>Ka</th><th>Kb</th><th>A\'s Statement Valid</th><th>B\'s Statement Valid</th><th>Consistent?</th></tr></thead>';
+            html += '<tbody>';
+
+            const cases = [
+                { Ka: true, Kb: true },
+                { Ka: true, Kb: false },
+                { Ka: false, Kb: true },
+                { Ka: false, Kb: false }
+            ];
+
+            let solution = null;
+
+            cases.forEach(c => {
+                // A's statement: "B is a Knight" (Kb)
+                // If Ka, then statement must be true, so Kb must be true
+                // If ¬Ka, then statement must be false, so Kb must be false
+                const aStatementValid = (c.Ka && c.Kb) || (!c.Ka && !c.Kb);
+
+                // B's statement: "We are both Knaves" (¬Ka ∧ ¬Kb)
+                const bStatementClaim = !c.Ka && !c.Kb;
+                // If Kb, then statement must be true
+                // If ¬Kb, then statement must be false
+                const bStatementValid = (c.Kb && bStatementClaim) || (!c.Kb && !bStatementClaim);
+
+                const consistent = aStatementValid && bStatementValid;
+
+                html += '<tr>';
+                html += `<td class="truth-value-${c.Ka ? 'true' : 'false'}">${c.Ka ? 'Knight' : 'Knave'}</td>`;
+                html += `<td class="truth-value-${c.Kb ? 'true' : 'false'}">${c.Kb ? 'Knight' : 'Knave'}</td>`;
+                html += `<td class="truth-value-${aStatementValid ? 'true' : 'false'}">${aStatementValid ? '✓' : '✗'}</td>`;
+                html += `<td class="truth-value-${bStatementValid ? 'true' : 'false'}">${bStatementValid ? '✓' : '✗'}</td>`;
+                html += `<td class="truth-value-${consistent ? 'true' : 'false'}">${consistent ? '✓' : '✗'}</td>`;
+                html += '</tr>';
+
+                if (consistent) solution = c;
+            });
+
+            html += '</tbody></table>';
+
+            if (solution) {
+                puzzlesSolved.add(2);
+                html += '<div class="success-box">';
+                html += `<p><strong>Answer:</strong> A is a ${solution.Ka ? 'Knight' : 'Knave'} and B is a ${solution.Kb ? 'Knight' : 'Knave'}!</p>`;
+                html += '</div>';
+            }
+
+            html += '</div>';
+            output.innerHTML = html;
+            recordAttempt(true, 4);
+            updateProgress();
+        }
+
+        function showPuzzle2Hint() {
+            const output = document.getElementById('puzzle2-output');
+            output.innerHTML = `<div class="hint-box">
+                <h4>Hint:</h4>
+                <p>Check all four possibilities (Knight/Knight, Knight/Knave, Knave/Knight, Knave/Knave)</p>
+                <p>For each case, verify if both statements are consistent with their speaker's type.</p>
+            </div>`;
+        }
+
+        function solvePuzzle3() {
+            const kb = document.getElementById('puzzle3-kb').value.trim().split('\n');
+            const query = document.getElementById('puzzle3-query').value;
+            const output = document.getElementById('puzzle3-output');
+
+            try {
+                const result = engine.entails(kb, query);
+                recordAttempt(result.entails, result.steps?.length);
+
+                let html = '<div class="' + (result.entails ? 'success-box' : 'error-box') + ' animate-slide-in">';
+
+                if (result.entails) {
+                    puzzlesSolved.add(3);
+                    html += `<p><strong>✓ Correct! The KB entails that ${query}!</strong></p>`;
+                    html += '<div class="explanation-box">';
+                    html += '<p><strong>Reasoning:</strong></p>';
+                    html += '<ol>';
+                    html += '<li>We know B5 is not poison (¬B5Poison)</li>';
+                    html += '<li>From "B2Potion → B5Poison" and ¬B5Poison, we get ¬B2Potion (Modus Tollens)</li>';
+                    html += '<li>From "B1Safe → (B2Potion ∨ B3Potion)" and B1Safe, we get (B2Potion ∨ B3Potion)</li>';
+                    html += '<li>From (B2Potion ∨ B3Potion) and ¬B2Potion, we get B3Potion (Disjunctive Syllogism)</li>';
+                    html += '<li>Therefore, Bottle 3 is the potion!</li>';
+                    html += '</ol>';
+                    html += '</div>';
+                } else {
+                    html += `<p>✗ The KB does not entail ${query}.</p>`;
+                    html += '<p>Try the other option!</p>';
+                }
+
+                html += '</div>';
+                output.innerHTML = html;
+                updateProgress();
+                engine.variables.clear();
+            } catch (error) {
+                output.innerHTML = `<div class="error-box">Error: ${error.message}</div>`;
+            }
+        }
+
+        function showPuzzle3Hint() {
+            const output = document.getElementById('puzzle3-output');
+            output.innerHTML = `<div class="hint-box">
+                <h4>Hint:</h4>
+                <p>Since bottle 5 is not poison, what does that tell you about bottle 2?</p>
+                <p>Use Modus Tollens on the second statement.</p>
+            </div>`;
+        }
+
+        function solvePuzzle4() {
+            const kb = document.getElementById('puzzle4-kb').value.trim().split('\n');
+            const query = document.getElementById('puzzle4-query').value.trim();
+            const output = document.getElementById('puzzle4-output');
+
+            try {
+                const result = engine.entails(kb, query);
+                recordAttempt(result.entails, result.steps?.length);
+
+                let html = '<div class="' + (result.entails ? 'success-box' : 'error-box') + ' animate-slide-in">';
+                html += `<h4>${result.entails ? '✓ Success!' : 'Result:'}</h4>`;
+                html += `<p>${result.message}</p>`;
+
+                if (result.entails) {
+                    puzzlesSolved.add(4);
+                }
+
+                if (result.steps && result.steps.length > 0) {
+                    html += '<h4>Proof Steps:</h4>';
+                    html += '<div class="step-container">';
+                    result.steps.forEach((step, i) => {
+                        html += `<div class="step"><span class="step-number">${i+1}</span><div class="step-content">`;
+                        html += `${engine.formatClause(step.clause1)} + ${engine.formatClause(step.clause2)} → ${engine.formatClause(step.resolvent)}`;
+                        html += '</div></div>';
+                    });
+                    html += '</div>';
+                }
+
+                html += '</div>';
+                output.innerHTML = html;
+                updateProgress();
+                engine.variables.clear();
+            } catch (error) {
+                output.innerHTML = `<div class="error-box">Error: ${error.message}</div>`;
+            }
+        }
+
+        function showPuzzle4Solution() {
+            const output = document.getElementById('puzzle4-output');
+            let html = '<div class="explanation-box animate-slide-in">';
+            html += '<h4>Solution Walkthrough:</h4>';
+            html += '<ol>';
+            html += '<li>From (B ∨ D) and ¬D, we get B (Disjunctive Syllogism)</li>';
+            html += '<li>From (B → C) and B, we get C (Modus Ponens)</li>';
+            html += '<li>Therefore, Carol will join the study group!</li>';
+            html += '</ol>';
+            html += '</div>';
+            output.innerHTML = html;
+        }
+
+        function solvePuzzle5() {
+            const kb = document.getElementById('puzzle5-kb').value.trim().split('\n');
+            const output = document.getElementById('puzzle5-output');
+
+            let html = '<div class="success-box animate-slide-in">';
+            html += '<h4>Solution:</h4>';
+
+            // Try proving R
+            try {
+                const resultR = engine.entails(kb, 'R');
+                const resultD = engine.entails(kb, 'D');
+
+                html += '<p><strong>Testing Ron (R):</strong></p>';
+                if (resultR.entails) {
+                    html += '<p class="truth-value-false">✗ Ron cannot be guilty</p>';
+                    html += '<p>Because: R → H → T, but we know ¬T</p>';
+                } else {
+                    html += '<p class="truth-value-true">? Cannot prove Ron is innocent</p>';
+                }
+
+                html += '<p><strong>Testing Draco (D):</strong></p>';
+                if (resultD.entails) {
+                    html += '<p class="truth-value-false">✗ Draco cannot be guilty</p>';
+                    html += '<p>Because: D → B, but we know ¬B</p>';
+                } else {
+                    html += '<p class="truth-value-true">? Cannot prove Draco is innocent</p>';
+                }
+
+                html += '<div class="explanation-box">';
+                html += '<p><strong>Conclusion using resolution:</strong></p>';
+                html += '<ol>';
+                html += '<li>From ¬T and (H → T), we get ¬H</li>';
+                html += '<li>From ¬H and (R → H), we get ¬R</li>';
+                html += '<li>From (R ∨ D) and ¬R, we get D</li>';
+                html += '<li>But we also know ¬B</li>';
+                html += '<li>From (D → B) and ¬B, we get ¬D</li>';
+                html += '<li>This creates a contradiction: D and ¬D!</li>';
+                html += '</ol>';
+                html += '<p><strong>The knowledge base is inconsistent!</strong> Either our assumptions are wrong, or someone is lying about the facts.</p>';
+                html += '</div>';
+
+                puzzlesSolved.add(5);
+                recordAttempt(true, 0);
+
+                html += '</div>';
+                output.innerHTML = html;
+                updateProgress();
+                engine.variables.clear();
+            } catch (error) {
+                output.innerHTML = `<div class="error-box">Error: ${error.message}</div>`;
+            }
+        }
+
+        function solveCustomPuzzle() {
+            const name = document.getElementById('custom-name').value.trim() || "Your Puzzle";
+            const kb = document.getElementById('custom-kb').value.trim().split('\n').filter(l => l);
+            const query = document.getElementById('custom-query').value.trim();
+            const output = document.getElementById('custom-output');
+
+            if (kb.length === 0 || !query) {
+                output.innerHTML = '<div class="error-box">Please enter both KB and query!</div>';
+                return;
+            }
+
+            try {
+                const result = engine.entails(kb, query);
+                recordAttempt(result.entails, result.steps?.length);
+
+                let html = '<div class="' + (result.entails ? 'success-box' : 'error-box') + ' animate-slide-in">';
+                html += `<h4>Solution for "${name}":</h4>`;
+                html += `<p><strong>${result.entails ? '✓' : '✗'}</strong> ${result.message}</p>`;
+
+                if (result.steps && result.steps.length > 0) {
+                    html += '<h4>Proof Steps:</h4>';
+                    html += '<div class="step-container">';
+                    result.steps.forEach((step, i) => {
+                        html += `<div class="step"><span class="step-number">${i+1}</span><div class="step-content">`;
+                        html += `${engine.formatClause(step.clause1)} + ${engine.formatClause(step.clause2)} → ${engine.formatClause(step.resolvent)}`;
+                        html += '</div></div>';
+                    });
+                    html += '</div>';
+                    html += `<p><strong>Total steps:</strong> ${result.steps.length}</p>`;
+                }
+
+                html += '</div>';
+                output.innerHTML = html;
+                engine.variables.clear();
+            } catch (error) {
+                output.innerHTML = `<div class="error-box">Error: ${error.message}</div>`;
+            }
+        }
+
+        function clearCustomPuzzle() {
+            document.getElementById('custom-name').value = '';
+            document.getElementById('custom-kb').value = '';
+            document.getElementById('custom-query').value = '';
+            document.getElementById('custom-output').innerHTML = '';
+        }
+
+        // ===========================================
+        // DRAG-AND-DROP MODE FUNCTIONALITY
+        // ===========================================
+
+        let dragDropEngine = null;
+        let proofBuilder = null;
+        let currentPuzzleData = null;
+        let combineAreaClauses = [];
+
+        // Mode Switching
+        const textModeBtn = document.getElementById('text-mode-btn');
+        const dragdropModeBtn = document.getElementById('dragdrop-mode-btn');
+
+        textModeBtn.addEventListener('click', () => switchMode('text'));
+        dragdropModeBtn.addEventListener('click', () => switchMode('dragdrop'));
+
+        function switchMode(mode) {
+            const textContainer = document.getElementById('text-mode-container');
+            const dragdropContainer = document.getElementById('dragdrop-mode-container');
+            const modeDescText = document.getElementById('mode-desc-text');
+            const currentModeText = document.getElementById('current-mode-text');
+
+            if (mode === 'text') {
+                textContainer.style.display = 'block';
+                dragdropContainer.style.display = 'none';
+                textModeBtn.className = 'btn-primary';
+                dragdropModeBtn.className = 'btn-secondary';
+                modeDescText.textContent = 'Text-Based Mode';
+            } else {
+                textContainer.style.display = 'none';
+                dragdropContainer.style.display = 'block';
+                textModeBtn.className = 'btn-secondary';
+                dragdropModeBtn.className = 'btn-primary';
+                modeDescText.textContent = 'Drag-and-Drop Mode';
+
+                // Initialize drag-drop if not already done
+                if (!dragDropEngine) {
+                    initializeDragDrop();
+                }
+            }
+        }
+
+        // Initialize Drag-Drop System
+        function initializeDragDrop() {
+            dragDropEngine = new DragDropEngine();
+            proofBuilder = new ProofBuilder(engine);
+
+            // Set guidance level from dropdown
+            const guidanceLevelSelect = document.getElementById('guidance-level');
+            guidanceLevelSelect.addEventListener('change', (e) => {
+                dragDropEngine.setGuidanceLevel(e.target.value);
+            });
+
+            // Set initial guidance level
+            dragDropEngine.setGuidanceLevel('beginner');
+
+            // Set up drag-drop callbacks
+            dragDropEngine.onDrop((data) => {
+                handleClauseDrop(data);
+            });
+
+            // Handle visual style changes
+            document.getElementById('visual-style').addEventListener('change', (e) => {
+                switchVisualStyle(e.target.value);
+            });
+
+            console.log('Drag-drop system initialized');
+        }
+
+        // Puzzle Data
+        const puzzleData = {
+            1: {
+                title: 'Puzzle 1: The Hogwarts Mystery',
+                description: `<p>Three students - Harry, Ron, and Hermione - are being questioned about a missing book:</p>
+                    <ul>
+                        <li>If Harry took the book, then Ron knows where it is</li>
+                        <li>If Ron knows where it is, then Hermione saw him</li>
+                        <li>Hermione did not see Ron</li>
+                    </ul>
+                    <p><strong>Question:</strong> Did Harry take the book?</p>
+                    <p><strong>Variables:</strong> H = Harry took book, R = Ron knows, S = Hermione saw Ron</p>`,
+                kb: ['H → R', 'R → S', '¬S'],
+                goal: '¬H'
+            },
+            2: {
+                title: 'Puzzle 2: Knights and Knaves',
+                description: `<p>Knights always tell truth, Knaves always lie. A says "B is a Knight", B says "We are both Knaves"</p>
+                    <p><strong>Question:</strong> What are A and B?</p>`,
+                kb: ['Ka ↔ Kb', 'Kb ↔ (¬Ka ∧ ¬Kb)'],
+                goal: null
+            },
+            3: {
+                title: 'Puzzle 3: The Potions Master',
+                description: `<p>Seven bottles puzzle - which is the potion?</p>
+                    <ul>
+                        <li>If bottle 1 safe, then bottle 2 or 3 is potion</li>
+                        <li>If bottle 2 is potion, then bottle 5 is poison</li>
+                        <li>Bottle 5 is not poison</li>
+                        <li>Bottle 1 is safe</li>
+                    </ul>`,
+                kb: ['B1Safe → (B2Potion ∨ B3Potion)', 'B2Potion → B5Poison', '¬B5Poison', 'B1Safe'],
+                goal: 'B3Potion'
+            },
+            4: {
+                title: 'Puzzle 4: The Study Group',
+                description: `<p>Study group formation rules - will Carol join?</p>
+                    <ul>
+                        <li>If Alice joins, Bob will not</li>
+                        <li>If Bob joins, Carol must join</li>
+                        <li>Either Bob or Diana joins</li>
+                        <li>Diana will not join</li>
+                    </ul>`,
+                kb: ['A → ¬B', 'B → C', 'B ∨ D', '¬D'],
+                goal: 'C'
+            },
+            5: {
+                title: 'Puzzle 5: The Mystery of the Broken Wand',
+                description: `<p>Who broke Harry's wand?</p>
+                    <ul>
+                        <li>If Ron did it, Hermione knows</li>
+                        <li>If Hermione knows, she told Harry</li>
+                        <li>If Draco did it, he'd be bragging</li>
+                        <li>Hermione didn't tell Harry</li>
+                        <li>Either Ron or Draco did it</li>
+                        <li>Draco isn't bragging</li>
+                    </ul>`,
+                kb: ['R → H', 'H → T', 'D → B', '¬T', 'R ∨ D', '¬B'],
+                goal: null
+            }
+        };
+
+        // Load Puzzle for Drag-Drop
+        function loadDragDropPuzzle(puzzleNum) {
+            currentPuzzleData = puzzleData[puzzleNum];
+
+            // Show puzzle description
+            document.getElementById('puzzle-title').textContent = currentPuzzleData.title;
+            document.getElementById('puzzle-description').innerHTML = currentPuzzleData.description;
+            document.getElementById('current-puzzle-display').style.display = 'block';
+            document.getElementById('dragdrop-workspace').style.display = 'grid';
+
+            // Initialize proof builder
+            proofBuilder.initialize(currentPuzzleData.kb, currentPuzzleData.goal);
+
+            // Populate clause palette
+            renderClausePalette();
+
+            // Clear combine area
+            clearCombineArea();
+
+            // Clear proof steps
+            document.getElementById('proof-steps-list').innerHTML = '<p style="color: var(--text-secondary); font-style: italic;">No steps yet. Start by dragging clauses to the combine area!</p>';
+
+            // Initialize drag-drop engine
+            setTimeout(() => {
+                dragDropEngine.init();
+            }, 100);
+        }
+
+        // Render Clause Palette
+        function renderClausePalette() {
+            const premiseContainer = document.getElementById('premise-clauses');
+            const derivedContainer = document.getElementById('derived-clauses');
+
+            premiseContainer.innerHTML = '';
+            derivedContainer.innerHTML = '';
+
+            const allClauses = proofBuilder.getAllClauses();
+
+            allClauses.forEach(clause => {
+                const clauseCard = createClauseCard(clause);
+
+                if (clause.type === 'premise' || clause.type === 'negated-goal') {
+                    premiseContainer.appendChild(clauseCard);
+                } else {
+                    derivedContainer.appendChild(clauseCard);
+                }
+            });
+        }
+
+        // Create Clause Card Element
+        function createClauseCard(clause) {
+            const card = document.createElement('div');
+            card.className = 'clause-card draggable ' + clause.type;
+            card.dataset.clauseId = clause.id;
+            card.dataset.clauseType = clause.type;
+
+            const idBadge = document.createElement('div');
+            idBadge.className = 'clause-card-id';
+            idBadge.textContent = clause.id;
+
+            const content = document.createElement('div');
+            content.className = 'clause-card-content';
+            content.innerHTML = formatClauseForDisplay(clause);
+
+            card.appendChild(idBadge);
+            card.appendChild(content);
+
+            return card;
+        }
+
+        // Format Clause for Display
+        function formatClauseForDisplay(clause) {
+            if (clause.literals.length === 0) {
+                return '<span style="color: var(--error-color); font-weight: bold;">⊥ (Empty)</span>';
+            }
+
+            return clause.literals.map(lit => {
+                const prefix = lit.negative ? '¬' : '';
+                const className = lit.negative ? 'literal-negative' : 'literal-positive';
+                return `<span class="literal-chip ${className}">${prefix}${lit.variable}</span>`;
+            }).join(' <span class="operator">∨</span> ');
+        }
+
+        // Handle Clause Drop
+        function handleClauseDrop(data) {
+            if (data.dropZone.classList.contains('combine-area')) {
+                combineAreaClauses.push(data.element);
+
+                // Auto-resolve when 2 clauses are present
+                if (combineAreaClauses.length === 2) {
+                    setTimeout(() => {
+                        attemptResolution();
+                    }, 300);
+                }
+            }
+        }
+
+        // Attempt Resolution
+        function attemptResolution() {
+            const combineArea = document.querySelector('.combine-area');
+            const clauseCards = Array.from(combineArea.querySelectorAll('.clause-card'));
+
+            if (clauseCards.length !== 2) {
+                showMessage('Please drop exactly 2 clauses in the combine area.', 'error');
+                return;
+            }
+
+            const clauseId1 = parseInt(clauseCards[0].dataset.clauseId);
+            const clauseId2 = parseInt(clauseCards[1].dataset.clauseId);
+
+            const result = proofBuilder.resolve(clauseId1, clauseId2);
+
+            const resultDiv = document.getElementById('dragdrop-result');
+
+            if (result.success) {
+                let html = '<div class="success-box animate-slide-in">';
+                html += '<h4>✓ Resolution Successful!</h4>';
+                html += `<p><strong>Resolved on variable:</strong> ${result.resolvedVariable}</p>`;
+                html += `<p><strong>Resolvent:</strong> ${formatClauseForDisplay(result.resolvent)}</p>`;
+
+                if (result.isEmptyClause) {
+                    html += '<div class="success-box" style="margin-top: 15px;">';
+                    html += '<h3>🎉 Proof Complete!</h3>';
+                    html += '<p><strong>Empty clause derived! The knowledge base entails the query!</strong></p>';
+                    html += '</div>';
+                }
+
+                html += '</div>';
+                resultDiv.innerHTML = html;
+
+                // Update palette with new clause
+                renderClausePalette();
+
+                // Update proof steps display
+                updateProofStepsDisplay();
+
+                // Clear combine area
+                clearCombineArea();
+
+                // Re-initialize drag-drop
+                setTimeout(() => {
+                    dragDropEngine.refresh();
+                }, 200);
+            } else {
+                let html = '<div class="error-box animate-slide-in">';
+                html += '<h4>✗ Cannot Resolve</h4>';
+                html += `<p>${result.message}</p>`;
+                html += '</div>';
+                resultDiv.innerHTML = html;
+            }
+        }
+
+        // Update Proof Steps Display
+        function updateProofStepsDisplay() {
+            const stepsContainer = document.getElementById('proof-steps-list');
+            const steps = proofBuilder.getProofSteps();
+
+            if (steps.length === 0) {
+                stepsContainer.innerHTML = '<p style="color: var(--text-secondary); font-style: italic;">No steps yet.</p>';
+                return;
+            }
+
+            let html = '';
+            steps.forEach((step, index) => {
+                html += `<div class="proof-step ${index === steps.length - 1 ? 'active' : ''}">`;
+                html += `<span class="proof-step-number">${index + 1}</span>`;
+                html += `<div class="step-content">`;
+                html += `<p><strong>Resolve:</strong> C${step.clause1.id} + C${step.clause2.id} on <strong>${step.resolvedVariable}</strong></p>`;
+                html += `<div class="proof-step-clauses">`;
+                html += `<div class="clause clause-a">${engine.formatClause(step.clause1.literals)}</div>`;
+                html += `<div class="clause clause-b">${engine.formatClause(step.clause2.literals)}</div>`;
+                html += `<span class="proof-step-arrow">→</span>`;
+                html += `<div class="clause clause-result">${engine.formatClause(step.resolvent.literals)}</div>`;
+                html += `</div>`;
+                html += `</div>`;
+                html += `</div>`;
+            });
+
+            stepsContainer.innerHTML = html;
+        }
+
+        // Clear Combine Area
+        function clearCombineArea() {
+            const combineArea = document.querySelector('.combine-area');
+            dragDropEngine.clearDropZone(combineArea);
+            combineAreaClauses = [];
+        }
+
+        // Get Hint
+        function getHintDragDrop() {
+            const hint = proofBuilder.getHint();
+            const resultDiv = document.getElementById('dragdrop-result');
+
+            if (hint.hasHint) {
+                let html = '<div class="hint-box animate-slide-in">';
+                html += '<h4>💡 Hint</h4>';
+                html += `<p>${hint.message}</p>`;
+                html += '</div>';
+                resultDiv.innerHTML = html;
+            } else {
+                let html = '<div class="explanation-box">';
+                html += `<p>${hint.message}</p>`;
+                html += '</div>';
+                resultDiv.innerHTML = html;
+            }
+        }
+
+        // Undo Last Step
+        function undoLastDragDropStep() {
+            const result = proofBuilder.undoLastStep();
+            const resultDiv = document.getElementById('dragdrop-result');
+
+            if (result.success) {
+                resultDiv.innerHTML = '<div class="success-box">↩️ Last step undone!</div>';
+                renderClausePalette();
+                updateProofStepsDisplay();
+                setTimeout(() => {
+                    dragDropEngine.refresh();
+                }, 100);
+            } else {
+                resultDiv.innerHTML = `<div class="error-box">${result.message}</div>`;
+            }
+        }
+
+        // Reset Proof
+        function resetDragDropProof() {
+            proofBuilder.reset();
+            renderClausePalette();
+            clearCombineArea();
+            document.getElementById('proof-steps-list').innerHTML = '<p style="color: var(--text-secondary); font-style: italic;">No steps yet. Start by dragging clauses!</p>';
+            document.getElementById('dragdrop-result').innerHTML = '';
+            setTimeout(() => {
+                dragDropEngine.refresh();
+            }, 100);
+        }
+
+        // Switch Visual Style
+        function switchVisualStyle(style) {
+            const workspace = document.getElementById('dragdrop-workspace');
+            const treeView = document.getElementById('tree-view-container');
+            const canvasView = document.getElementById('canvas-view-container');
+
+            workspace.style.display = 'none';
+            treeView.style.display = 'none';
+            canvasView.style.display = 'none';
+
+            if (style === 'workspace') {
+                workspace.style.display = 'grid';
+            } else if (style === 'tree') {
+                treeView.style.display = 'block';
+                renderProofTree();
+            } else if (style === 'canvas') {
+                canvasView.style.display = 'block';
+            }
+        }
+
+        // Render Proof Tree (placeholder)
+        function renderProofTree() {
+            const treeData = proofBuilder.generateProofTree();
+            // TODO: Implement tree visualization using SVG
+            console.log('Tree data:', treeData);
+        }
+
+        // Show Message
+        function showMessage(message, type = 'info') {
+            const resultDiv = document.getElementById('dragdrop-result');
+            const className = type === 'error' ? 'error-box' : type === 'success' ? 'success-box' : 'hint-box';
+            resultDiv.innerHTML = `<div class="${className}">${message}</div>`;
+        }
+    </script>
+</body>
+</html>

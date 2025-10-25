@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: Propositional Logic Foundations</title>
+    <link rel="stylesheet" href="shared-styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Module 1: Propositional Logic Foundations</h1>
+            <p class="subtitle">Learn the basics of propositional logic, truth tables, and logical equivalences</p>
+            <span class="badge badge-module1">Foundation</span>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="module2-inference-rules.html">Module 2: Inference Rules</a></li>
+                <li><a href="module3-resolution.html">Module 3: Resolution</a></li>
+                <li><a href="module4-puzzles.html">Module 4: Puzzles</a></li>
+            </ul>
+        </nav>
+
+        <!-- Section 1: Truth Tables Explorer -->
+        <div class="card">
+            <h2>1. Truth Tables Explorer</h2>
+            <p>Truth tables help us understand how logical operators work by showing the output for all possible input combinations.</p>
+
+            <div class="interactive-area">
+                <h3>Logical Operators</h3>
+                <div class="card-grid">
+                    <div class="card">
+                        <h4>AND (∧)</h4>
+                        <p>True only if both operands are true</p>
+                        <div class="operator">∧</div>
+                    </div>
+                    <div class="card">
+                        <h4>OR (∨)</h4>
+                        <p>True if at least one operand is true</p>
+                        <div class="operator">∨</div>
+                    </div>
+                    <div class="card">
+                        <h4>NOT (¬)</h4>
+                        <p>Inverts the truth value</p>
+                        <div class="operator">¬</div>
+                    </div>
+                    <div class="card">
+                        <h4>IMPLIES (→)</h4>
+                        <p>False only when premise is true and conclusion is false</p>
+                        <div class="operator">→</div>
+                    </div>
+                    <div class="card">
+                        <h4>BICONDITIONAL (↔)</h4>
+                        <p>True when both operands have the same truth value</p>
+                        <div class="operator">↔</div>
+                    </div>
+                </div>
+
+                <h3>Interactive Truth Table Generator</h3>
+                <label for="formula-input">Enter a formula (use: ∧, ∨, ¬, →, ↔):</label>
+                <input type="text" id="formula-input" placeholder="e.g., (P ∧ Q) → R" value="(P ∧ Q) → R">
+
+                <div class="controls">
+                    <button class="btn-primary" onclick="generateTruthTable()">Generate Truth Table</button>
+                    <button class="btn-secondary" onclick="showExamples()">Show Examples</button>
+                </div>
+
+                <div id="truth-table-output"></div>
+
+                <div id="example-formulas" style="display: none;">
+                    <h4>Example Formulas:</h4>
+                    <div class="explanation-box">
+                        <ul>
+                            <li><button class="btn-secondary" onclick="loadFormula('P ∧ Q')">P ∧ Q</button> - Simple AND</li>
+                            <li><button class="btn-secondary" onclick="loadFormula('P ∨ Q')">P ∨ Q</button> - Simple OR</li>
+                            <li><button class="btn-secondary" onclick="loadFormula('P → Q')">P → Q</button> - Implication</li>
+                            <li><button class="btn-secondary" onclick="loadFormula('P ↔ Q')">P ↔ Q</button> - Biconditional</li>
+                            <li><button class="btn-secondary" onclick="loadFormula('(P ∧ Q) → R')">( P ∧ Q) → R</button> - Complex formula</li>
+                            <li><button class="btn-secondary" onclick="loadFormula('¬(P ∧ Q)')">¬(P ∧ Q)</button> - Negation of AND</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Logical Equivalences Lab -->
+        <div class="card">
+            <h2>2. Logical Equivalences Lab</h2>
+            <p>Learn about important logical equivalences like De Morgan's Laws and the Distributive Property.</p>
+
+            <div class="interactive-area">
+                <h3>De Morgan's Laws</h3>
+                <div class="explanation-box">
+                    <p><strong>Law 1:</strong> ¬(P ∧ Q) ≡ ¬P ∨ ¬Q</p>
+                    <p>"It is not true that both P and Q" is equivalent to "Either P is false or Q is false"</p>
+                    <p><strong>Law 2:</strong> ¬(P ∨ Q) ≡ ¬P ∧ ¬Q</p>
+                    <p>"It is not true that P or Q" is equivalent to "Both P is false and Q is false"</p>
+                </div>
+
+                <h4>Verify De Morgan's Law 1</h4>
+                <div class="controls">
+                    <button class="btn-primary" onclick="verifyDeMorgan1()">Show Verification</button>
+                </div>
+                <div id="demorgan1-output"></div>
+
+                <h4>Verify De Morgan's Law 2</h4>
+                <div class="controls">
+                    <button class="btn-primary" onclick="verifyDeMorgan2()">Show Verification</button>
+                </div>
+                <div id="demorgan2-output"></div>
+
+                <h3>Distributive Property</h3>
+                <div class="explanation-box">
+                    <p><strong>Distributive Law:</strong> P ∨ (Q ∧ R) ≡ (P ∨ Q) ∧ (P ∨ R)</p>
+                    <p>OR distributes over AND, similar to multiplication distributing over addition in arithmetic</p>
+                </div>
+
+                <div class="controls">
+                    <button class="btn-primary" onclick="verifyDistributive()">Verify Distributive Property</button>
+                </div>
+                <div id="distributive-output"></div>
+
+                <h3>Double Negation</h3>
+                <div class="explanation-box">
+                    <p><strong>Double Negation:</strong> ¬¬P ≡ P</p>
+                    <p>"It is not true that P is not true" is equivalent to "P is true"</p>
+                </div>
+
+                <div class="controls">
+                    <button class="btn-primary" onclick="verifyDoubleNegation()">Verify Double Negation</button>
+                </div>
+                <div id="double-neg-output"></div>
+            </div>
+        </div>
+
+        <!-- Section 3: Harry Potter Logic Scenarios -->
+        <div class="card">
+            <h2>3. Harry Potter Logic Scenarios</h2>
+            <p>Apply propositional logic to real-world scenarios using Harry Potter examples!</p>
+
+            <div class="interactive-area">
+                <h3>Scenario 1: If it's raining, Harry must be inside</h3>
+                <div class="card">
+                    <div class="formula-display" id="scenario1-formula">R → H</div>
+                    <p><strong>R:</strong> It is raining</p>
+                    <p><strong>H:</strong> Harry is inside</p>
+
+                    <div class="controls">
+                        <label>
+                            <input type="checkbox" id="raining" onchange="updateScenario1()"> It is raining
+                        </label>
+                    </div>
+
+                    <div id="scenario1-result"></div>
+                </div>
+
+                <h3>Scenario 2: Harry is friends with Ron AND Hermione</h3>
+                <div class="card">
+                    <div class="formula-display" id="scenario2-formula">FriendRon ∧ FriendHermione</div>
+                    <p><strong>FriendRon:</strong> Harry is friends with Ron</p>
+                    <p><strong>FriendHermione:</strong> Harry is friends with Hermione</p>
+
+                    <div class="controls">
+                        <button class="btn-primary" onclick="applyAndElimination()">Apply AND Elimination</button>
+                    </div>
+
+                    <div id="scenario2-result"></div>
+                </div>
+
+                <h3>Scenario 3: Double Negation - Did Harry pass the test?</h3>
+                <div class="card">
+                    <div class="formula-display" id="scenario3-formula">¬¬PassedTest</div>
+                    <p><strong>Statement:</strong> "It is not true that Harry did not pass the test"</p>
+
+                    <div class="controls">
+                        <button class="btn-primary" onclick="applyDoubleNegationScenario()">Simplify Using Double Negation</button>
+                    </div>
+
+                    <div id="scenario3-result"></div>
+                </div>
+
+                <h3>Scenario 4: Ron and Hermione's Location</h3>
+                <div class="card">
+                    <div class="formula-display" id="scenario4-formula">RonGreatHall ∨ HermioneLibrary</div>
+                    <p><strong>Given:</strong></p>
+                    <ul>
+                        <li>Ron is in the Great Hall OR Hermione is in the library</li>
+                        <li>Ron is NOT in the Great Hall</li>
+                    </ul>
+
+                    <div class="controls">
+                        <button class="btn-primary" onclick="solveScenario4()">Apply Logical Reasoning</button>
+                    </div>
+
+                    <div id="scenario4-result"></div>
+                </div>
+
+                <h3>Scenario 5: De Morgan's Law - Harry and Ron's Test</h3>
+                <div class="card">
+                    <div class="formula-display" id="scenario5-formula">¬(HarryPassed ∧ RonPassed)</div>
+                    <p><strong>Statement:</strong> "It is not true that both Harry and Ron passed the test"</p>
+
+                    <div class="controls">
+                        <button class="btn-primary" onclick="applyDeMorganScenario()">Apply De Morgan's Law</button>
+                    </div>
+
+                    <div id="scenario5-result"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Ready for the next module?</h3>
+            <p>Now that you understand propositional logic foundations, let's learn about inference rules!</p>
+            <a href="module2-inference-rules.html"><button class="btn-success">Go to Module 2: Inference Rules</button></a>
+        </div>
+    </div>
+
+    <script src="logic-engine.js"></script>
+    <script>
+        const engine = new LogicEngine();
+
+        function generateTruthTable() {
+            const formula = document.getElementById('formula-input').value.trim();
+            const output = document.getElementById('truth-table-output');
+
+            try {
+                const ast = engine.parse(formula);
+                const variables = Array.from(engine.variables).sort();
+                const rows = engine.generateTruthTable(new Set(variables));
+
+                let html = '<table class="truth-table">';
+                html += '<thead><tr>';
+
+                // Variable columns
+                variables.forEach(v => {
+                    html += `<th>${v}</th>`;
+                });
+
+                // Formula column
+                html += `<th>${formula}</th>`;
+                html += '</tr></thead><tbody>';
+
+                // Data rows
+                rows.forEach(assignment => {
+                    html += '<tr>';
+
+                    variables.forEach(v => {
+                        const value = assignment[v];
+                        html += `<td class="truth-value-${value ? 'true' : 'false'}">${value ? 'T' : 'F'}</td>`;
+                    });
+
+                    const result = engine.evaluate(ast, assignment);
+                    html += `<td class="truth-value-${result ? 'true' : 'false'}">${result ? 'T' : 'F'}</td>`;
+                    html += '</tr>';
+                });
+
+                html += '</tbody></table>';
+
+                output.innerHTML = '<div class="success-box animate-slide-in">' + html + '</div>';
+                engine.variables.clear();
+            } catch (error) {
+                output.innerHTML = `<div class="error-box">Error: ${error.message}</div>`;
+            }
+        }
+
+        function showExamples() {
+            const exampleDiv = document.getElementById('example-formulas');
+            exampleDiv.style.display = exampleDiv.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function loadFormula(formula) {
+            document.getElementById('formula-input').value = formula;
+            generateTruthTable();
+        }
+
+        function verifyDeMorgan1() {
+            const output = document.getElementById('demorgan1-output');
+            const formula1 = '¬(P ∧ Q)';
+            const formula2 = '¬P ∨ ¬Q';
+
+            const ast1 = engine.parse(formula1);
+            const ast2 = engine.parse(formula2);
+            const variables = new Set(['P', 'Q']);
+            const rows = engine.generateTruthTable(variables);
+
+            let html = '<div class="success-box animate-slide-in">';
+            html += '<table class="truth-table">';
+            html += '<thead><tr><th>P</th><th>Q</th><th>¬(P ∧ Q)</th><th>¬P ∨ ¬Q</th><th>Equivalent?</th></tr></thead>';
+            html += '<tbody>';
+
+            let allEqual = true;
+            rows.forEach(assignment => {
+                const result1 = engine.evaluate(ast1, assignment);
+                const result2 = engine.evaluate(ast2, assignment);
+                const equal = result1 === result2;
+                if (!equal) allEqual = false;
+
+                html += '<tr>';
+                html += `<td class="truth-value-${assignment.P ? 'true' : 'false'}">${assignment.P ? 'T' : 'F'}</td>`;
+                html += `<td class="truth-value-${assignment.Q ? 'true' : 'false'}">${assignment.Q ? 'T' : 'F'}</td>`;
+                html += `<td class="truth-value-${result1 ? 'true' : 'false'}">${result1 ? 'T' : 'F'}</td>`;
+                html += `<td class="truth-value-${result2 ? 'true' : 'false'}">${result2 ? 'T' : 'F'}</td>`;
+                html += `<td class="truth-value-${equal ? 'true' : 'false'}">${equal ? '✓' : '✗'}</td>`;
+                html += '</tr>';
+            });
+
+            html += '</tbody></table>';
+            html += `<p><strong>Result:</strong> The formulas are ${allEqual ? 'EQUIVALENT ✓' : 'NOT EQUIVALENT ✗'}</p>`;
+            html += '</div>';
+
+            output.innerHTML = html;
+            engine.variables.clear();
+        }
+
+        function verifyDeMorgan2() {
+            const output = document.getElementById('demorgan2-output');
+            const formula1 = '¬(P ∨ Q)';
+            const formula2 = '¬P ∧ ¬Q';
+
+            const ast1 = engine.parse(formula1);
+            const ast2 = engine.parse(formula2);
+            const variables = new Set(['P', 'Q']);
+            const rows = engine.generateTruthTable(variables);
+
+            let html = '<div class="success-box animate-slide-in">';
+            html += '<table class="truth-table">';
+            html += '<thead><tr><th>P</th><th>Q</th><th>¬(P ∨ Q)</th><th>¬P ∧ ¬Q</th><th>Equivalent?</th></tr></thead>';
+            html += '<tbody>';
+
+            let allEqual = true;
+            rows.forEach(assignment => {
+                const result1 = engine.evaluate(ast1, assignment);
+                const result2 = engine.evaluate(ast2, assignment);
+                const equal = result1 === result2;
+                if (!equal) allEqual = false;
+
+                html += '<tr>';
+                html += `<td class="truth-value-${assignment.P ? 'true' : 'false'}">${assignment.P ? 'T' : 'F'}</td>`;
+                html += `<td class="truth-value-${assignment.Q ? 'true' : 'false'}">${assignment.Q ? 'T' : 'F'}</td>`;
+                html += `<td class="truth-value-${result1 ? 'true' : 'false'}">${result1 ? 'T' : 'F'}</td>`;
+                html += `<td class="truth-value-${result2 ? 'true' : 'false'}">${result2 ? 'T' : 'F'}</td>`;
+                html += `<td class="truth-value-${equal ? 'true' : 'false'}">${equal ? '✓' : '✗'}</td>`;
+                html += '</tr>';
+            });
+
+            html += '</tbody></table>';
+            html += `<p><strong>Result:</strong> The formulas are ${allEqual ? 'EQUIVALENT ✓' : 'NOT EQUIVALENT ✗'}</p>`;
+            html += '</div>';
+
+            output.innerHTML = html;
+            engine.variables.clear();
+        }
+
+        function verifyDistributive() {
+            const output = document.getElementById('distributive-output');
+            const formula1 = 'P ∨ (Q ∧ R)';
+            const formula2 = '(P ∨ Q) ∧ (P ∨ R)';
+
+            const ast1 = engine.parse(formula1);
+            const ast2 = engine.parse(formula2);
+            const variables = new Set(['P', 'Q', 'R']);
+            const rows = engine.generateTruthTable(variables);
+
+            let html = '<div class="success-box animate-slide-in">';
+            html += '<table class="truth-table">';
+            html += '<thead><tr><th>P</th><th>Q</th><th>R</th><th>P ∨ (Q ∧ R)</th><th>(P ∨ Q) ∧ (P ∨ R)</th><th>Equivalent?</th></tr></thead>';
+            html += '<tbody>';
+
+            let allEqual = true;
+            rows.forEach(assignment => {
+                const result1 = engine.evaluate(ast1, assignment);
+                const result2 = engine.evaluate(ast2, assignment);
+                const equal = result1 === result2;
+                if (!equal) allEqual = false;
+
+                html += '<tr>';
+                html += `<td class="truth-value-${assignment.P ? 'true' : 'false'}">${assignment.P ? 'T' : 'F'}</td>`;
+                html += `<td class="truth-value-${assignment.Q ? 'true' : 'false'}">${assignment.Q ? 'T' : 'F'}</td>`;
+                html += `<td class="truth-value-${assignment.R ? 'true' : 'false'}">${assignment.R ? 'T' : 'F'}</td>`;
+                html += `<td class="truth-value-${result1 ? 'true' : 'false'}">${result1 ? 'T' : 'F'}</td>`;
+                html += `<td class="truth-value-${result2 ? 'true' : 'false'}">${result2 ? 'T' : 'F'}</td>`;
+                html += `<td class="truth-value-${equal ? 'true' : 'false'}">${equal ? '✓' : '✗'}</td>`;
+                html += '</tr>';
+            });
+
+            html += '</tbody></table>';
+            html += `<p><strong>Result:</strong> The formulas are ${allEqual ? 'EQUIVALENT ✓' : 'NOT EQUIVALENT ✗'}</p>`;
+            html += '</div>';
+
+            output.innerHTML = html;
+            engine.variables.clear();
+        }
+
+        function verifyDoubleNegation() {
+            const output = document.getElementById('double-neg-output');
+            const formula1 = '¬¬P';
+            const formula2 = 'P';
+
+            const ast1 = engine.parse(formula1);
+            const ast2 = engine.parse(formula2);
+            const variables = new Set(['P']);
+            const rows = engine.generateTruthTable(variables);
+
+            let html = '<div class="success-box animate-slide-in">';
+            html += '<table class="truth-table">';
+            html += '<thead><tr><th>P</th><th>¬¬P</th><th>Equivalent?</th></tr></thead>';
+            html += '<tbody>';
+
+            let allEqual = true;
+            rows.forEach(assignment => {
+                const result1 = engine.evaluate(ast1, assignment);
+                const result2 = engine.evaluate(ast2, assignment);
+                const equal = result1 === result2;
+                if (!equal) allEqual = false;
+
+                html += '<tr>';
+                html += `<td class="truth-value-${assignment.P ? 'true' : 'false'}">${assignment.P ? 'T' : 'F'}</td>`;
+                html += `<td class="truth-value-${result1 ? 'true' : 'false'}">${result1 ? 'T' : 'F'}</td>`;
+                html += `<td class="truth-value-${equal ? 'true' : 'false'}">${equal ? '✓' : '✗'}</td>`;
+                html += '</tr>';
+            });
+
+            html += '</tbody></table>';
+            html += `<p><strong>Result:</strong> Double negation eliminates to the original variable!</p>`;
+            html += '</div>';
+
+            output.innerHTML = html;
+            engine.variables.clear();
+        }
+
+        // Harry Potter Scenarios
+        function updateScenario1() {
+            const raining = document.getElementById('raining').checked;
+            const output = document.getElementById('scenario1-result');
+
+            let html = '<div class="explanation-box animate-slide-in">';
+
+            if (raining) {
+                html += '<p><strong>Given:</strong> It is raining (R is TRUE)</p>';
+                html += '<p><strong>Implication:</strong> R → H</p>';
+                html += '<p><strong>Conclusion:</strong> Harry must be inside (H is TRUE)</p>';
+                html += '<div class="success-box">Harry is inside! ✓</div>';
+            } else {
+                html += '<p><strong>Given:</strong> It is not raining (R is FALSE)</p>';
+                html += '<p><strong>Implication:</strong> R → H</p>';
+                html += '<p><strong>Conclusion:</strong> We cannot determine if Harry is inside or outside.</p>';
+                html += '<div class="hint-box">When the premise is false, the implication tells us nothing about the conclusion.</div>';
+            }
+
+            html += '</div>';
+            output.innerHTML = html;
+        }
+
+        function applyAndElimination() {
+            const output = document.getElementById('scenario2-result');
+
+            let html = '<div class="success-box animate-slide-in">';
+            html += '<h4>Applying AND Elimination</h4>';
+            html += '<p><strong>Given:</strong> FriendRon ∧ FriendHermione</p>';
+            html += '<p><strong>Rule:</strong> From (A ∧ B), we can conclude A and we can conclude B</p>';
+            html += '<div class="step-container">';
+            html += '<div class="step"><span class="step-number">1</span><div class="step-content">Harry is friends with Ron</div></div>';
+            html += '<div class="step"><span class="step-number">2</span><div class="step-content">Harry is friends with Hermione</div></div>';
+            html += '</div>';
+            html += '<p>We can derive both conclusions individually from the conjunction!</p>';
+            html += '</div>';
+
+            output.innerHTML = html;
+        }
+
+        function applyDoubleNegationScenario() {
+            const output = document.getElementById('scenario3-result');
+
+            let html = '<div class="success-box animate-slide-in">';
+            html += '<h4>Applying Double Negation Elimination</h4>';
+            html += '<p><strong>Original:</strong> ¬¬PassedTest</p>';
+            html += '<p><strong>Rule:</strong> ¬¬P ≡ P</p>';
+            html += '<div class="step-container">';
+            html += '<div class="step"><span class="step-number">1</span><div class="step-content">Start with: ¬¬PassedTest</div></div>';
+            html += '<div class="step"><span class="step-number">2</span><div class="step-content">Remove double negation</div></div>';
+            html += '<div class="step"><span class="step-number">3</span><div class="step-content">Result: PassedTest</div></div>';
+            html += '</div>';
+            html += '<div class="success-box"><strong>Conclusion:</strong> Harry passed the test! ✓</div>';
+            html += '</div>';
+
+            output.innerHTML = html;
+        }
+
+        function solveScenario4() {
+            const output = document.getElementById('scenario4-result');
+
+            let html = '<div class="success-box animate-slide-in">';
+            html += '<h4>Applying Disjunctive Syllogism</h4>';
+            html += '<div class="step-container">';
+            html += '<div class="step"><span class="step-number">1</span><div class="step-content"><strong>Premise 1:</strong> RonGreatHall ∨ HermioneLibrary</div></div>';
+            html += '<div class="step"><span class="step-number">2</span><div class="step-content"><strong>Premise 2:</strong> ¬RonGreatHall</div></div>';
+            html += '<div class="step"><span class="step-number">3</span><div class="step-content"><strong>Reasoning:</strong> Since Ron is NOT in the Great Hall, and one of the two must be true...</div></div>';
+            html += '<div class="step active"><span class="step-number">4</span><div class="step-content"><strong>Conclusion:</strong> HermioneLibrary must be TRUE</div></div>';
+            html += '</div>';
+            html += '<div class="success-box"><strong>Result:</strong> Hermione is in the library! ✓</div>';
+            html += '</div>';
+
+            output.innerHTML = html;
+        }
+
+        function applyDeMorganScenario() {
+            const output = document.getElementById('scenario5-result');
+
+            let html = '<div class="success-box animate-slide-in">';
+            html += '<h4>Applying De Morgan\'s Law</h4>';
+            html += '<div class="step-container">';
+            html += '<div class="step"><span class="step-number">1</span><div class="step-content"><strong>Original:</strong> ¬(HarryPassed ∧ RonPassed)</div></div>';
+            html += '<div class="step"><span class="step-number">2</span><div class="step-content"><strong>Apply De Morgan:</strong> ¬(A ∧ B) ≡ ¬A ∨ ¬B</div></div>';
+            html += '<div class="step active"><span class="step-number">3</span><div class="step-content"><strong>Result:</strong> ¬HarryPassed ∨ ¬RonPassed</div></div>';
+            html += '</div>';
+            html += '<div class="explanation-box">';
+            html += '<p><strong>Interpretation:</strong> Either Harry did not pass OR Ron did not pass (or both failed).</p>';
+            html += '<p>This means at least one of them failed the test.</p>';
+            html += '</div>';
+            html += '</div>';
+
+            output.innerHTML = html;
+        }
+
+        // Load first example on page load
+        window.onload = function() {
+            generateTruthTable();
+        };
+    </script>
+</body>
+</html>

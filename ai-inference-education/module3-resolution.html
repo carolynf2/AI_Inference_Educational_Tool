@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3: Resolution</title>
+    <link rel="stylesheet" href="shared-styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Module 3: Inference by Resolution</h1>
+            <p class="subtitle">Learn the Resolution algorithm - a powerful automated reasoning technique</p>
+            <span class="badge badge-module3">Resolution</span>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="module1-propositional-logic.html">Module 1: Foundations</a></li>
+                <li><a href="module2-inference-rules.html">Module 2: Inference Rules</a></li>
+                <li><a href="module4-puzzles.html">Module 4: Puzzles</a></li>
+            </ul>
+        </nav>
+
+        <div class="card">
+            <h2>What is Resolution?</h2>
+            <div class="explanation-box">
+                <p><strong>Resolution</strong> is a rule of inference that allows us to derive new clauses by combining two clauses that have complementary literals.</p>
+                <p><strong>Key Idea:</strong> If we have (P ∨ Q) and (¬P ∨ R), we can resolve on P to get (Q ∨ R)</p>
+                <p><strong>Goal:</strong> To prove that a knowledge base entails a query, we try to derive the empty clause (⊥), which indicates a contradiction.</p>
+            </div>
+        </div>
+
+        <!-- Step 1: CNF Conversion -->
+        <div class="card">
+            <h2>Step 1: Convert to Conjunctive Normal Form (CNF)</h2>
+            <div class="explanation-box">
+                <p><strong>CNF</strong> is a conjunction of disjunctions: (A ∨ B) ∧ (C ∨ D) ∧ (E ∨ F)</p>
+                <p>Before we can use resolution, we must convert all formulas to CNF!</p>
+            </div>
+
+            <div class="interactive-area">
+                <h3>CNF Conversion Steps:</h3>
+                <div class="step-container">
+                    <div class="step"><span class="step-number">1</span><div class="step-content">Eliminate biconditionals: (P ↔ Q) → (P → Q) ∧ (Q → P)</div></div>
+                    <div class="step"><span class="step-number">2</span><div class="step-content">Eliminate implications: (P → Q) → (¬P ∨ Q)</div></div>
+                    <div class="step"><span class="step-number">3</span><div class="step-content">Move negations inward (De Morgan's Laws)</div></div>
+                    <div class="step"><span class="step-number">4</span><div class="step-content">Distribute OR over AND</div></div>
+                </div>
+
+                <h3>Try CNF Conversion:</h3>
+                <label>Enter a formula:</label>
+                <input type="text" id="cnf-input" value="P → (Q ∧ R)" placeholder="e.g., P → (Q ∧ R)">
+
+                <div class="controls">
+                    <button class="btn-primary" onclick="convertToCNF()">Convert to CNF</button>
+                    <button class="btn-secondary" onclick="showCNFExamples()">Show Examples</button>
+                </div>
+
+                <div id="cnf-output"></div>
+            </div>
+        </div>
+
+        <!-- Step 2: Understanding the Resolution Rule -->
+        <div class="card">
+            <h2>Step 2: The Resolution Rule</h2>
+            <div class="explanation-box">
+                <p><strong>Resolution Rule:</strong> If we have two clauses with complementary literals (one positive, one negative of the same variable), we can combine them.</p>
+                <p><strong>Formula:</strong> {P ∨ α} and {¬P ∨ β} → {α ∨ β}</p>
+            </div>
+
+            <div class="interactive-area">
+                <h3>Visual Example:</h3>
+                <div class="formula-display">
+                    <div class="clause clause-a">
+                        <span class="literal literal-positive">P</span>
+                        <span class="operator">∨</span>
+                        <span class="literal literal-positive">Q</span>
+                    </div>
+                    <div class="clause clause-b">
+                        <span class="literal literal-negative">¬P</span>
+                        <span class="operator">∨</span>
+                        <span class="literal literal-positive">R</span>
+                    </div>
+                    <div style="font-size: 1.5em; margin: 15px 0;">⇓ Resolve on P</div>
+                    <div class="clause clause-result">
+                        <span class="literal literal-positive">Q</span>
+                        <span class="operator">∨</span>
+                        <span class="literal literal-positive">R</span>
+                    </div>
+                </div>
+
+                <div class="explanation-box">
+                    <p><strong>Explanation:</strong> Since P appears positively in the first clause and negatively in the second clause, they "cancel out," leaving us with Q ∨ R.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ron-Hermione-Harry Example -->
+        <div class="card">
+            <h2>Step 3: Harry Potter Resolution Example</h2>
+            <div class="explanation-box">
+                <p><strong>Scenario:</strong></p>
+                <ul>
+                    <li>Ron is in the Great Hall OR Hermione is in the library</li>
+                    <li>Ron is NOT in the Great Hall OR Harry is sleeping</li>
+                </ul>
+                <p><strong>Question:</strong> What can we conclude?</p>
+            </div>
+
+            <div class="interactive-area">
+                <div class="controls">
+                    <button class="btn-primary" onclick="showRonHermioneExample()">Show Resolution Process</button>
+                </div>
+
+                <div id="ron-hermione-output"></div>
+            </div>
+        </div>
+
+        <!-- Interactive Resolution -->
+        <div class="card">
+            <h2>Step 4: Interactive Resolution Tool</h2>
+            <p>Enter two clauses and see if they can be resolved!</p>
+
+            <div class="interactive-area">
+                <label>Clause 1 (use ∨ for OR, ¬ for NOT):</label>
+                <input type="text" id="clause1-input" value="P ∨ Q" placeholder="e.g., P ∨ Q">
+
+                <label>Clause 2:</label>
+                <input type="text" id="clause2-input" value="¬P ∨ R" placeholder="e.g., ¬P ∨ R">
+
+                <div class="controls">
+                    <button class="btn-primary" onclick="performResolution()">Resolve</button>
+                    <button class="btn-secondary" onclick="clearResolution()">Clear</button>
+                </div>
+
+                <div id="resolution-output"></div>
+            </div>
+        </div>
+
+        <!-- Proof by Contradiction -->
+        <div class="card">
+            <h2>Step 5: Proof by Contradiction (Resolution Refutation)</h2>
+            <div class="explanation-box">
+                <p><strong>To prove KB ⊨ α (KB entails α):</strong></p>
+                <ol>
+                    <li>Convert KB to CNF</li>
+                    <li>Convert ¬α to CNF (negate the query)</li>
+                    <li>Add ¬α to the KB clauses</li>
+                    <li>Apply resolution repeatedly</li>
+                    <li>If we derive the empty clause (⊥), then KB ⊨ α is TRUE!</li>
+                    <li>If we cannot derive any new clauses, KB does NOT entail α</li>
+                </ol>
+            </div>
+
+            <div class="interactive-area">
+                <h3>Example Problem:</h3>
+                <div class="explanation-box">
+                    <p><strong>Knowledge Base:</strong></p>
+                    <ul>
+                        <li>P → Q (If P then Q)</li>
+                        <li>Q → R (If Q then R)</li>
+                        <li>P (P is true)</li>
+                    </ul>
+                    <p><strong>Query:</strong> Does the KB entail R?</p>
+                </div>
+
+                <div class="controls">
+                    <button class="btn-primary" onclick="solveProofExample()">Show Proof</button>
+                </div>
+
+                <div id="proof-output"></div>
+            </div>
+        </div>
+
+        <!-- Custom Knowledge Base Solver -->
+        <div class="card">
+            <h2>Step 6: Custom Knowledge Base Solver</h2>
+            <p>Enter your own knowledge base and query to see if entailment holds!</p>
+
+            <div class="interactive-area">
+                <h3>Enter Knowledge Base (one formula per line):</h3>
+                <textarea id="kb-input" rows="5" placeholder="e.g.,&#10;P → Q&#10;Q → R&#10;P">P → Q
+Q → R
+P</textarea>
+
+                <h3>Enter Query:</h3>
+                <input type="text" id="query-input" value="R" placeholder="e.g., R">
+
+                <div class="controls">
+                    <button class="btn-primary" onclick="solveCustomKB()">Check Entailment</button>
+                    <button class="btn-secondary" onclick="loadExampleKB()">Load Example</button>
+                </div>
+
+                <div id="custom-kb-output"></div>
+
+                <div class="hint-box">
+                    <p><strong>Tips:</strong></p>
+                    <ul>
+                        <li>Use → for implication, ∧ for AND, ∨ for OR, ¬ for NOT</li>
+                        <li>Each line in the KB is treated as a separate formula</li>
+                        <li>The solver will show each resolution step</li>
+                        <li>Track efficiency by counting the number of resolution steps!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Efficiency Tracker -->
+        <div class="card">
+            <h2>Efficiency Analysis</h2>
+            <div class="explanation-box">
+                <p><strong>Why track steps?</strong> The resolution algorithm can be inefficient if not careful. We want to minimize the number of resolution steps needed to reach a conclusion.</p>
+                <p><strong>Best Practice:</strong> Choose which clauses to resolve carefully to minimize unnecessary work.</p>
+            </div>
+
+            <div id="efficiency-stats" style="display: none;">
+                <div class="card">
+                    <h3>Resolution Statistics:</h3>
+                    <p><strong>Total Steps:</strong> <span id="total-steps">0</span></p>
+                    <p><strong>Clauses Generated:</strong> <span id="clauses-generated">0</span></p>
+                    <p><strong>Efficiency Rating:</strong> <span id="efficiency-rating">-</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Ready for practice problems?</h3>
+            <p>Now that you've mastered resolution, let's apply it to logic puzzles!</p>
+            <a href="module4-puzzles.html"><button class="btn-success">Go to Module 4: Logic Puzzles</button></a>
+        </div>
+    </div>
+
+    <script src="logic-engine.js"></script>
+    <script>
+        const engine = new LogicEngine();
+
+        function convertToCNF() {
+            const formula = document.getElementById('cnf-input').value.trim();
+            const output = document.getElementById('cnf-output');
+
+            try {
+                const ast = engine.parse(formula);
+                const cnf = engine.toCNF(ast);
+                const cnfStr = engine.toString(cnf);
+
+                let html = '<div class="success-box animate-slide-in">';
+                html += '<h4>CNF Conversion Steps:</h4>';
+                html += '<div class="step-container">';
+
+                // Step 1: Original
+                html += `<div class="step"><span class="step-number">1</span><div class="step-content">Original: ${formula}</div></div>`;
+
+                // Step 2: Eliminate biconditionals
+                const step2 = engine.eliminateBiconditionals(JSON.parse(JSON.stringify(ast)));
+                html += `<div class="step"><span class="step-number">2</span><div class="step-content">Eliminate biconditionals: ${engine.toString(step2)}</div></div>`;
+
+                // Step 3: Eliminate implications
+                const step3 = engine.eliminateImplications(JSON.parse(JSON.stringify(step2)));
+                html += `<div class="step"><span class="step-number">3</span><div class="step-content">Eliminate implications: ${engine.toString(step3)}</div></div>`;
+
+                // Step 4: Move negations inward
+                const step4 = engine.moveNegationsInward(JSON.parse(JSON.stringify(step3)));
+                html += `<div class="step"><span class="step-number">4</span><div class="step-content">Move negations inward: ${engine.toString(step4)}</div></div>`;
+
+                // Step 5: Distribute
+                html += `<div class="step active"><span class="step-number">5</span><div class="step-content">Distribute OR over AND: ${cnfStr}</div></div>`;
+
+                html += '</div>';
+
+                // Show clauses
+                const clauses = engine.extractClauses(cnf);
+                html += '<h4>Resulting Clauses:</h4>';
+                html += '<div class="formula-display">';
+                clauses.forEach((clause, i) => {
+                    html += `<div class="clause clause-result">${engine.formatClause(clause)}</div>`;
+                });
+                html += '</div>';
+
+                html += '</div>';
+                output.innerHTML = html;
+                engine.variables.clear();
+            } catch (error) {
+                output.innerHTML = `<div class="error-box">Error: ${error.message}</div>`;
+            }
+        }
+
+        function showCNFExamples() {
+            const examples = [
+                'P → Q',
+                'P ↔ Q',
+                '¬(P ∧ Q)',
+                'P ∨ (Q ∧ R)',
+                '(P → Q) ∧ (Q → R)'
+            ];
+
+            let html = '<div class="explanation-box"><h4>Example Formulas:</h4><ul>';
+            examples.forEach(ex => {
+                html += `<li><button class="btn-secondary" onclick="loadCNFFormula('${ex}')">${ex}</button></li>`;
+            });
+            html += '</ul></div>';
+
+            document.getElementById('cnf-output').innerHTML = html;
+        }
+
+        function loadCNFFormula(formula) {
+            document.getElementById('cnf-input').value = formula;
+            convertToCNF();
+        }
+
+        function showRonHermioneExample() {
+            const output = document.getElementById('ron-hermione-output');
+
+            let html = '<div class="success-box animate-slide-in">';
+            html += '<h4>Step-by-Step Resolution:</h4>';
+            html += '<div class="step-container">';
+            html += '<div class="step"><span class="step-number">1</span><div class="step-content">';
+            html += '<strong>Clause 1:</strong> <span class="clause clause-a">';
+            html += '<span class="literal literal-positive">RonGreatHall</span> ∨ ';
+            html += '<span class="literal literal-positive">HermioneLibrary</span>';
+            html += '</span></div></div>';
+
+            html += '<div class="step"><span class="step-number">2</span><div class="step-content">';
+            html += '<strong>Clause 2:</strong> <span class="clause clause-b">';
+            html += '<span class="literal literal-negative">¬RonGreatHall</span> ∨ ';
+            html += '<span class="literal literal-positive">HarrySleeping</span>';
+            html += '</span></div></div>';
+
+            html += '<div class="step"><span class="step-number">3</span><div class="step-content">';
+            html += '<strong>Identify complementary literals:</strong> RonGreatHall and ¬RonGreatHall';
+            html += '</div></div>';
+
+            html += '<div class="step active"><span class="step-number">4</span><div class="step-content">';
+            html += '<strong>Resolvent:</strong> <span class="clause clause-result">';
+            html += '<span class="literal literal-positive">HermioneLibrary</span> ∨ ';
+            html += '<span class="literal literal-positive">HarrySleeping</span>';
+            html += '</span></div></div>';
+
+            html += '</div>';
+
+            html += '<div class="explanation-box">';
+            html += '<p><strong>Conclusion:</strong> Either Hermione is in the library OR Harry is sleeping (or both)!</p>';
+            html += '<p>We resolved the conflicting information about Ron to derive new knowledge.</p>';
+            html += '</div>';
+
+            html += '</div>';
+            output.innerHTML = html;
+        }
+
+        function performResolution() {
+            const clause1Str = document.getElementById('clause1-input').value.trim();
+            const clause2Str = document.getElementById('clause2-input').value.trim();
+            const output = document.getElementById('resolution-output');
+
+            try {
+                // Parse clauses
+                const ast1 = engine.parse(clause1Str);
+                const ast2 = engine.parse(clause2Str);
+
+                // Convert to CNF and extract clauses
+                const cnf1 = engine.toCNF(ast1);
+                const cnf2 = engine.toCNF(ast2);
+                const clauses1 = engine.extractClauses(cnf1);
+                const clauses2 = engine.extractClauses(cnf2);
+
+                if (clauses1.length === 0 || clauses2.length === 0) {
+                    output.innerHTML = '<div class="error-box">Could not extract valid clauses</div>';
+                    return;
+                }
+
+                // Try to resolve the first clause from each
+                const result = engine.resolve(clauses1[0], clauses2[0]);
+
+                let html = '<div class="success-box animate-slide-in">';
+
+                if (result.success) {
+                    html += '<h4>Resolution Successful!</h4>';
+                    html += '<div class="step-container">';
+                    html += `<div class="step"><span class="step-number">1</span><div class="step-content">Clause 1: <span class="clause clause-a">${engine.formatClause(clauses1[0])}</span></div></div>`;
+                    html += `<div class="step"><span class="step-number">2</span><div class="step-content">Clause 2: <span class="clause clause-b">${engine.formatClause(clauses2[0])}</span></div></div>`;
+                    html += `<div class="step"><span class="step-number">3</span><div class="step-content">Resolved on: <strong>${result.resolvedVariable}</strong></div></div>`;
+                    html += `<div class="step active"><span class="step-number">4</span><div class="step-content">Resolvent: <span class="clause clause-result">${engine.formatClause(result.resolvent)}</span></div></div>`;
+                    html += '</div>';
+                } else {
+                    html += '<h4>No Resolution Possible</h4>';
+                    html += '<p>These clauses do not have complementary literals.</p>';
+                    html += `<p>Clause 1: ${engine.formatClause(clauses1[0])}</p>`;
+                    html += `<p>Clause 2: ${engine.formatClause(clauses2[0])}</p>`;
+                }
+
+                html += '</div>';
+                output.innerHTML = html;
+                engine.variables.clear();
+            } catch (error) {
+                output.innerHTML = `<div class="error-box">Error: ${error.message}</div>`;
+            }
+        }
+
+        function clearResolution() {
+            document.getElementById('resolution-output').innerHTML = '';
+        }
+
+        function solveProofExample() {
+            const output = document.getElementById('proof-output');
+
+            let html = '<div class="success-box animate-slide-in">';
+            html += '<h4>Proof by Contradiction</h4>';
+            html += '<div class="step-container">';
+
+            html += '<div class="step"><span class="step-number">1</span><div class="step-content">';
+            html += '<strong>KB:</strong> P → Q, Q → R, P<br>';
+            html += '<strong>Query:</strong> R';
+            html += '</div></div>';
+
+            html += '<div class="step"><span class="step-number">2</span><div class="step-content">';
+            html += '<strong>Convert to CNF:</strong><br>';
+            html += '¬P ∨ Q (from P → Q)<br>';
+            html += '¬Q ∨ R (from Q → R)<br>';
+            html += 'P (already atomic)';
+            html += '</div></div>';
+
+            html += '<div class="step"><span class="step-number">3</span><div class="step-content">';
+            html += '<strong>Negate query and add to KB:</strong> ¬R';
+            html += '</div></div>';
+
+            html += '<div class="step"><span class="step-number">4</span><div class="step-content">';
+            html += '<strong>Resolve P and ¬P ∨ Q:</strong> → Q';
+            html += '</div></div>';
+
+            html += '<div class="step"><span class="step-number">5</span><div class="step-content">';
+            html += '<strong>Resolve Q and ¬Q ∨ R:</strong> → R';
+            html += '</div></div>';
+
+            html += '<div class="step active"><span class="step-number">6</span><div class="step-content">';
+            html += '<strong>Resolve R and ¬R:</strong> → ⊥ (Empty Clause!)';
+            html += '</div></div>';
+
+            html += '</div>';
+
+            html += '<div class="success-box">';
+            html += '<p><strong>✓ Contradiction found!</strong></p>';
+            html += '<p>Since we derived the empty clause, the KB DOES entail R!</p>';
+            html += '</div>';
+
+            html += '</div>';
+            output.innerHTML = html;
+        }
+
+        function solveCustomKB() {
+            const kbText = document.getElementById('kb-input').value.trim();
+            const query = document.getElementById('query-input').value.trim();
+            const output = document.getElementById('custom-kb-output');
+
+            if (!kbText || !query) {
+                output.innerHTML = '<div class="error-box">Please enter both KB and query</div>';
+                return;
+            }
+
+            try {
+                const kb = kbText.split('\n').map(line => line.trim()).filter(line => line.length > 0);
+                const result = engine.entails(kb, query);
+
+                let html = '<div class="' + (result.entails ? 'success-box' : 'error-box') + ' animate-slide-in">';
+                html += `<h4>Result: ${result.entails ? '✓ KB ENTAILS the query!' : '✗ KB does NOT entail the query'}</h4>`;
+                html += `<p>${result.message}</p>`;
+
+                if (result.steps && result.steps.length > 0) {
+                    html += '<h4>Resolution Steps:</h4>';
+                    html += '<div class="step-container">';
+
+                    result.steps.forEach((step, i) => {
+                        html += `<div class="step ${result.entails && i === result.steps.length - 1 ? 'active' : ''}">`;
+                        html += `<span class="step-number">${i + 1}</span>`;
+                        html += '<div class="step-content">';
+                        html += `<strong>Resolve:</strong><br>`;
+                        html += `<span class="clause clause-a">${engine.formatClause(step.clause1)}</span><br>`;
+                        html += `<span class="clause clause-b">${engine.formatClause(step.clause2)}</span><br>`;
+                        html += `<strong>On variable:</strong> ${step.resolvedVariable}<br>`;
+                        html += `<strong>Resolvent:</strong> <span class="clause clause-result">${engine.formatClause(step.resolvent)}</span>`;
+                        html += '</div></div>';
+                    });
+
+                    html += '</div>';
+
+                    // Show efficiency stats
+                    document.getElementById('total-steps').textContent = result.steps.length;
+                    document.getElementById('clauses-generated').textContent = result.steps.length;
+                    const rating = result.steps.length < 5 ? 'Excellent' : result.steps.length < 10 ? 'Good' : 'Could be optimized';
+                    document.getElementById('efficiency-rating').textContent = rating;
+                    document.getElementById('efficiency-stats').style.display = 'block';
+                }
+
+                html += '</div>';
+                output.innerHTML = html;
+                engine.variables.clear();
+            } catch (error) {
+                output.innerHTML = `<div class="error-box">Error: ${error.message}</div>`;
+            }
+        }
+
+        function loadExampleKB() {
+            document.getElementById('kb-input').value = `P → Q
+Q → R
+P`;
+            document.getElementById('query-input').value = 'R';
+        }
+    </script>
+</body>
+</html>
